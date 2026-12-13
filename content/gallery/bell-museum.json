@@ -1,0 +1,16 @@
+{
+  "title": "Bell Museum",
+  "client": "Bell Museum",
+  "category": "community-organization",
+  "image": "/gallery/bell-museum/image.jpg",
+  "imageAlt": "Royal blue tee printed in multiple inks with a Bell Museum logo, a bear, a bee, insects, plants and a constellation map.",
+  "images": [
+    "/gallery/bell-museum/images/0.jpg",
+    "/gallery/bell-museum/images/1.jpg",
+    "/gallery/bell-museum/images/2.jpg"
+  ],
+  "featured": true,
+  "description": "",
+  "colors": null,
+  "year": null
+}

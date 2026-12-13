@@ -46,7 +46,7 @@ export function FeaturedWorkGrid({ items }: { items: GalleryItem[] }) {
 
                 {/* NO. badge */}
                 <div className="absolute top-3 left-3 z-20 bg-ink border border-foreground/25 px-2 py-0.5">
-                  <span className="font-mono text-3xs uppercase tracking-widest text-inverse">
+                  <span className="font-mono text-3xs uppercase tracking-widest text-paper/70">
                     No.&nbsp;{String(i + 1).padStart(2, "0")}
                   </span>
                 </div>
@@ -69,18 +69,22 @@ export function FeaturedWorkGrid({ items }: { items: GalleryItem[] }) {
             {/* Metadata */}
             <div className="mt-4 flex justify-between items-start gap-4">
               <p className="font-display uppercase font-black text-text-primary text-[clamp(1.5rem,2vw,2.5rem)] leading-none">
-                {item.client}
+                {item.client ?? item.title}
               </p>
               <div className="text-right shrink-0">
-                <p className="font-mono text-xs uppercase tracking-widest text-text-tertiary leading-relaxed">
-                  {item.year}
-                </p>
-                <p className="font-mono text-xs uppercase tracking-widest text-text-accent">
-                  {item.colors} Color{item.colors !== 1 ? "s" : ""}
-                </p>
+                {item.year && (
+                  <p className="font-mono text-xs uppercase tracking-widest text-text-tertiary leading-relaxed">
+                    {item.year}
+                  </p>
+                )}
+                {item.colors && (
+                  <p className="font-mono text-xs uppercase tracking-widest text-text-accent">
+                    {item.colors} Color{item.colors !== 1 ? "s" : ""}
+                  </p>
+                )}
                 {item.category && (
                   <p className="font-mono text-xs uppercase tracking-widest text-text-tertiary">
-                    {item.category}
+                    {item.category.replace(/-/g, " ")}
                   </p>
                 )}
               </div>

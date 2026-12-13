@@ -1,0 +1,15 @@
+{
+  "title": "Saint Paul Classic Bike Tour",
+  "client": "Saint Paul Classic Bike Tour",
+  "category": "event",
+  "image": "/gallery/saint-paul-classic-bike-tour/image.jpg",
+  "imageAlt": "White tee with a multicolor illustration of two cyclists riding past a bridge, titled Saint Paul Classic Bike Tour.",
+  "images": [
+    "/gallery/saint-paul-classic-bike-tour/images/0.jpg",
+    "/gallery/saint-paul-classic-bike-tour/images/1.jpg"
+  ],
+  "featured": true,
+  "description": "",
+  "colors": null,
+  "year": null
+}

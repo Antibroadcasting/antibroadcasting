@@ -7,7 +7,9 @@ export const getGallery = cache(async (): Promise<GalleryItem[]> => {
   return entries.map((entry) => ({
     slug: entry.slug,
     title: entry.entry.title,
-    client: entry.entry.client,
+    // Keystatic stores an empty text field as "", which `??` would not treat as
+    // missing, so cards would render a blank name instead of the title.
+    client: entry.entry.client || null,
     category: entry.entry.category ?? "",
     image: entry.entry.image,
     imageAlt: entry.entry.imageAlt || null,

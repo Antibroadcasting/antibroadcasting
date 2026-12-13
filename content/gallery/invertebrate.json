@@ -1,0 +1,14 @@
+{
+  "title": "Invertebrate",
+  "client": "",
+  "category": "band-merch",
+  "image": "/gallery/invertebrate/image.jpg",
+  "imageAlt": "Neon green tee with a red screen-printed illustration of a screaming zombie face and the word Invertebrate.",
+  "images": [
+    "/gallery/invertebrate/images/0.jpg"
+  ],
+  "featured": false,
+  "description": "",
+  "colors": null,
+  "year": null
+}

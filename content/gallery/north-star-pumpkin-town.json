@@ -1,0 +1,15 @@
+{
+  "title": "North Star Pumpkin Town",
+  "client": "North Star Pumpkin Town",
+  "category": "event",
+  "image": "/gallery/north-star-pumpkin-town/image.jpg",
+  "imageAlt": "Navy tee with a copper-orange Minnesota-shaped graphic and the words North Star Pumpkin Town, Est. 2026.",
+  "images": [
+    "/gallery/north-star-pumpkin-town/images/0.jpg",
+    "/gallery/north-star-pumpkin-town/images/1.jpg"
+  ],
+  "featured": true,
+  "description": "",
+  "colors": null,
+  "year": null
+}

@@ -1,0 +1,14 @@
+{
+  "title": "Guthrie Theater",
+  "client": "Guthrie Theater",
+  "category": "community-organization",
+  "image": "/gallery/guthrie-theater/image.jpg",
+  "imageAlt": "Navy tee with a white line-art illustration of a riverside skyline, labeled Guthrie Theater, Illuminate Supporter.",
+  "images": [
+    "/gallery/guthrie-theater/images/0.jpg"
+  ],
+  "featured": false,
+  "description": "",
+  "colors": null,
+  "year": null
+}
