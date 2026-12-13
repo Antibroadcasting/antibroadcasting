@@ -106,6 +106,7 @@ export default config({
       label: "Portfolio Pieces",
       slugField: "title",
       path: "content/gallery/*",
+      columns: ["client", "category", "featured"],
       format: { data: "json" },
       schema: {
         title: fields.slug({ name: { label: "Title" }, slug: slugOptions }),
@@ -168,6 +169,7 @@ export default config({
       label: "Questions & Answers",
       slugField: "question",
       path: "content/faq/*",
+      columns: ["category", "order"],
       format: { data: "json" },
       schema: {
         question: fields.slug({ name: { label: "Question" }, slug: slugOptions }),
@@ -184,7 +186,11 @@ export default config({
           ],
           defaultValue: "ordering",
         }),
-        order: fields.number({ label: "Display order" }),
+        order: fields.number({
+          label: "Position",
+          description:
+            "1 = first. Lower numbers appear first on the How It Works page.",
+        }),
       },
     }),
 
@@ -192,6 +198,7 @@ export default config({
       label: "Art File Requirements",
       slugField: "heading",
       path: "content/art-requirements/*",
+      columns: ["order"],
       format: { data: "json" },
       schema: {
         heading: fields.slug({ name: { label: "Section heading" }, slug: slugOptions }),
@@ -203,7 +210,11 @@ export default config({
             itemLabel: (props) => props.value || "Item",
           },
         ),
-        order: fields.number({ label: "Display order" }),
+        order: fields.number({
+          label: "Position",
+          description:
+            "1 = first. Lower numbers appear first on the How It Works page.",
+        }),
       },
     }),
 
@@ -211,6 +222,7 @@ export default config({
       label: "News Articles",
       slugField: "title",
       path: "content/pages/*",
+      columns: ["published"],
       format: { data: "json" },
       schema: {
         title: fields.slug({ name: { label: "Title" }, slug: slugOptions }),
@@ -245,8 +257,9 @@ export default config({
           componentBlocks: { sectionBreak, statRow, framedPhoto },
         }),
         metaDescription: fields.text({
-          label: "Meta description",
-          description: 'Used in <meta name="description"> and Open Graph.',
+          label: "Search-result description",
+          description:
+            "The short summary shown under the title in Google results and when the page is shared on social media.",
           multiline: true,
         }),
         published: fields.checkbox({
@@ -458,11 +471,12 @@ export default config({
           {
             metaTitle: fields.text({
               label: "Default page title",
-              description: 'Used in <title> and Open Graph. e.g. "Antibroadcasting Inc. — Minneapolis Screen Printing"',
+              description: 'The title shown in browser tabs, Google results and social shares. e.g. "Antibroadcasting Inc. — Minneapolis Screen Printing"',
             }),
             metaDescription: fields.text({
-              label: "Default meta description",
-              description: 'Used in <meta name="description"> and Open Graph.',
+              label: "Default search-result description",
+              description:
+                "The short summary shown under the title in Google results and when a page is shared on social media. Used when a page has no description of its own.",
               multiline: true,
             }),
             seoKeywords: fields.array(
@@ -470,7 +484,7 @@ export default config({
               { label: "SEO keywords", itemLabel: (props) => props.value || "Keyword" },
             ),
           },
-          { label: "SEO" },
+          { label: "Search & social sharing" },
         ),
 
         quoteForm: fields.object(
@@ -532,7 +546,7 @@ export default config({
           fields.select({
             label: "Type",
             description:
-              "Message: a dismissible announcement with an optional CTA. Ticker: a scrolling status line, no dismiss or CTA.",
+              "Message: a dismissible announcement with an optional button. Ticker: a scrolling status line, no dismiss and no button.",
             options: [
               { label: "Message", value: "message" },
               { label: "Ticker", value: "ticker" },
@@ -549,11 +563,11 @@ export default config({
                 defaultValue: true,
               }),
               ctaLabel: fields.text({
-                label: "CTA label (optional)",
+                label: "Button text (optional)",
                 description: 'e.g. "Get a Quote" — leave blank to hide the button.',
               }),
               ctaHref: fields.text({
-                label: "CTA link (optional)",
+                label: "Button goes to (optional)",
                 description:
                   'e.g. "/contact" — must start with "/", or leave blank to hide the button.',
                 validation: {
@@ -595,12 +609,12 @@ export default config({
             }),
             expiresAt: fields.date({ label: "Expiry date (optional)" }),
             label: fields.text({
-              label: "Eyebrow label (optional)",
+              label: "Small label above the title (optional)",
               description:
                 'Shown above the title, e.g. "Limited Time" (default) or "New" or "Ends Friday".',
             }),
             badgeImage: fields.image({
-              label: "Eyebrow badge image (optional)",
+              label: "Badge image above the title (optional)",
               description:
                 "Replaces the icon + label above the title. Leave blank to use the label instead.",
               directory: "public/promos",
@@ -612,11 +626,11 @@ export default config({
                 "Describes the badge image for screen readers. Leave blank if the image is purely decorative.",
             }),
             ctaLabel: fields.text({
-              label: "CTA label (optional)",
+              label: "Button text (optional)",
               description: 'e.g. "Get a Quote" — leave blank to hide the button.',
             }),
             ctaHref: fields.text({
-              label: "CTA link (optional)",
+              label: "Button goes to (optional)",
               description:
                 'e.g. "/contact" — must start with "/", or leave blank to hide the button.',
               validation: {

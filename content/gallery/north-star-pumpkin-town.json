@@ -1,6 +1,6 @@
 {
   "title": "North Star Pumpkin Town",
-  "client": "North Star Pumpkin Town",
+  "client": "The City of Chaska, Minnesota",
   "category": "event",
   "image": "/gallery/north-star-pumpkin-town/image.jpg",
   "imageAlt": "Navy tee with a copper-orange Minnesota-shaped graphic and the words North Star Pumpkin Town, Est. 2026.",
@@ -9,7 +9,5 @@
     "/gallery/north-star-pumpkin-town/images/1.jpg"
   ],
   "featured": true,
-  "description": "",
-  "colors": null,
   "year": null
 }
