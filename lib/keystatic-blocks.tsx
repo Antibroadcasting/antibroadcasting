@@ -81,7 +81,7 @@ export const framedPhoto = component({
     }),
     catalogLabel: fields.text({
       label: "Catalog label (optional)",
-      description: 'e.g. "File · Press_01.tif"',
+      description: 'e.g. "File · Press_01.jpg"',
     }),
   },
   preview: (props) => (

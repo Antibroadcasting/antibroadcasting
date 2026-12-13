@@ -1,0 +1,97 @@
+{
+  "stats": {
+    "foundedYear": 2005,
+    "yearsExperience": "20+"
+  },
+  "apart": {
+    "eyebrow": "What Sets Us Apart",
+    "heading": "Quality Over Volume",
+    "paragraphs": [
+      "We're a shop that cares about consistency and quality — not just spitting out volume. We take extra care with your files so the final print is something we're proud of too.",
+      "Our entire staff is made up of artists and musicians who understand the need for top-notch merch. Whether you're doing full-color artwork or a single-color strike, the same attention and care goes into everything we produce."
+    ],
+    "pullLine": "Every job is personally overseen by our owner.",
+    "photo": {
+      "image": "/images/about/crew-at-press.jpg",
+      "alt": "Two printers working side by side at the press, one loading a garment while the other handles a shirt"
+    }
+  },
+  "story": {
+    "eyebrow": "The Story",
+    "heading": "Built From the Ground Up",
+    "paragraphs": [
+      "Antibroadcasting was incorporated in 2005. Our owner, Chris, grew up working alongside his uncle and father at their shop in Minot, North Dakota — back when rubylith, hand-cut stencils, and hand-stretched 2×2″ screens were still standard.",
+      "Over time, he began slowly acquiring his own equipment and building his own practice. Today he brings over 20 years of hands-on screen printing experience to every job that comes through the shop."
+    ],
+    "photo": {
+      "image": "/images/about/loading-vests.jpg",
+      "alt": "A printer laying neon safety vests onto the platens of the carousel press"
+    }
+  },
+  "floor": {
+    "eyebrow": "On the Floor",
+    "heading": "Hands On Every Job",
+    "paragraphs": [
+      "Good prints come from small decisions made carefully: how the art is prepared, how the ink is mixed, how every screen is lined up. We take the time to get those right on every job, and we'd rather catch a problem at the press than hand it to you."
+    ],
+    "photoA": {
+      "image": "/images/about/screen-coating.jpg",
+      "alt": "A printer at the screen station with a yellow screen in front of him and racks of screens beside him"
+    },
+    "photoB": {
+      "image": "/images/about/stacking-shirts.jpg",
+      "alt": "A man in a maroon sweater counting and stacking printed black shirts on a wooden table"
+    }
+  },
+  "featurePhoto": {
+    "image": "/images/about/press-floor.jpg",
+    "alt": "Automatic carousel press with neon safety vests loaded on its platens, in the middle of the shop floor"
+  },
+  "work": {
+    "eyebrow": "Off the Press",
+    "photos": [
+      {
+        "image": "/images/about/work-pumpkin-town.jpg",
+        "alt": "Orange North Star Pumpkin Town print on a navy shirt"
+      },
+      {
+        "image": "/images/about/work-guthrie.jpg",
+        "alt": "White line-art Guthrie Theater print on a navy shirt"
+      },
+      {
+        "image": "/images/about/work-bike-tour.jpg",
+        "alt": "Saint Paul Classic Bike Tour print of two cyclists in teal, yellow and red on a white shirt"
+      },
+      {
+        "image": "/images/about/work-bell-museum.jpg",
+        "alt": "Bell Museum print of a bear, moon and constellations in blue, gold and yellow on a royal-blue shirt"
+      },
+      {
+        "image": "/images/about/work-skeleton.jpg",
+        "alt": "White-ink skeletal figure in a feathered headdress printed on a black shirt"
+      }
+    ]
+  },
+  "workWith": {
+    "eyebrow": "Who We Work With",
+    "heading": "Anyone Who\nNeeds Great\nPrints",
+    "items": [
+      {
+        "title": "Bands & Musicians",
+        "body": "Merch that holds up on the road and looks good doing it. We know what the scene needs."
+      },
+      {
+        "title": "Local Artists",
+        "body": "Limited runs, specialty inks, and the care your work deserves. Artist-to-artist."
+      },
+      {
+        "title": "Events & Organizations",
+        "body": "Staff shirts, event tees, and promo apparel — on time and on spec."
+      },
+      {
+        "title": "Businesses & Nonprofits",
+        "body": "From single-color work-wear to full-color branded pieces. We work with all types."
+      }
+    ]
+  }
+}

@@ -133,7 +133,7 @@ function Hero({ siteInfo }: { siteInfo: SiteInfo }) {
             {/* File label — bottom */}
             <div className="absolute bottom-6 left-1/2 -translate-x-1/2">
               <span className="font-mono text-3xs uppercase tracking-widest text-paper/60">
-                File · Hero_01.tif
+                File · Hero_01.jpg
               </span>
             </div>
           </div>

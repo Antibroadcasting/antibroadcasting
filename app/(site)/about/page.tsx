@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getSiteInfo } from "@/lib/get-site-info";
+import { getAbout, type AboutPhoto } from "@/lib/get-about";
 import { siteConfig } from "@/lib/site-config";
 import { RegistrationMark } from "@/components/ui/RegistrationMark";
 import { CornerBrackets } from "@/components/ui/CornerBrackets";
@@ -25,51 +26,63 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-/** Reusable photo frame — corner brackets + diagonal stripe overlay */
+/** Photo frame — corner brackets, diagonal stripe overlay, catalog label from the real filename */
 function PhotoFrame({
-  src,
-  alt,
-  priority = false,
-  catalogLabel,
+  photo,
+  aspect = "aspect-4/3",
+  sizes = "(min-width: 1024px) 50vw, 100vw",
 }: {
-  src: string;
-  alt: string;
-  priority?: boolean;
-  catalogLabel?: string;
+  photo: AboutPhoto;
+  aspect?: string;
+  sizes?: string;
 }) {
   return (
-    <div className="relative w-full aspect-4/3 overflow-hidden border border-paper/10">
+    <div
+      className={`relative w-full overflow-hidden border border-paper/10 ${aspect}`}
+    >
       <Image
-        src={src}
-        alt={alt}
+        src={photo.src}
+        alt={photo.alt}
         fill
-        sizes="(min-width: 1024px) 50vw, 100vw"
-        className="object-cover"
-        priority={priority}
+        sizes={sizes}
+        className="object-cover object-center"
       />
-
       <StripeOverlay opacity={0.08} />
-
-      {/* Dark scrim */}
-      <div aria-hidden="true" className="absolute inset-0 bg-ink/20" />
-
-      {/* Corner brackets */}
-      <CornerBrackets />
-
-      {/* Catalog label */}
-      {catalogLabel && (
-        <div className="absolute bottom-6 left-1/2 -translate-x-1/2">
-          <span className="font-mono text-3xs uppercase tracking-widest text-paper/60">
-            {catalogLabel}
-          </span>
-        </div>
-      )}
+      <div aria-hidden="true" className="absolute inset-0 bg-ink/15" />
+      <CornerBrackets size="w-6 h-6" />
+      <span
+        aria-hidden="true"
+        className="absolute bottom-5 left-1/2 -translate-x-1/2 w-[calc(100%-3.5rem)] text-center font-mono text-3xs uppercase tracking-widest text-paper/70"
+      >
+        {photo.label}
+      </span>
     </div>
   );
 }
 
+function Paragraphs({ items }: { items: string[] }) {
+  return (
+    <>
+      {items.map((text, i) => (
+        <p key={i} className={BODY}>
+          {text}
+        </p>
+      ))}
+    </>
+  );
+}
+
+const TILE =
+  "flex flex-col justify-end gap-5 border border-foreground/10 p-6 md:p-8";
+const H2 =
+  "font-display font-black uppercase text-balance text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[0.92] text-text-primary";
+const BODY = "text-base leading-relaxed text-text-secondary max-w-[60ch]";
+
 export default async function AboutPage() {
-  const siteInfo = await getSiteInfo();
+  const [siteInfo, about] = await Promise.all([getSiteInfo(), getAbout()]);
+  const city = siteInfo.contact.address.city;
+  const statClass = "text-[clamp(2rem,3vw,3rem)]";
+  const { apart, story, floor, work, workWith } = about;
 
   return (
     <>
@@ -86,157 +99,144 @@ export default async function AboutPage() {
 
           {/* Stats strip */}
           <div className="mt-10 pt-8 border-t border-foreground/10 flex flex-wrap items-end gap-x-16 gap-y-6">
-            {[
-              { value: "2005", label: "Year Founded" },
-              { value: "20+", label: "Years Experience" },
-              { value: siteInfo.contact.address.city, label: "Based In" },
-            ].map((stat) => (
-              <Stat
-                key={stat.label}
-                value={stat.value}
-                label={stat.label}
-                valueClassName="text-[clamp(2rem,3vw,3rem)]"
-              />
-            ))}
+            <Stat
+              value={about.stats.foundedYear}
+              label="Year Founded"
+              valueClassName={statClass}
+            />
+            <Stat
+              value={about.stats.yearsExperience}
+              label="Years Experience"
+              valueClassName={statClass}
+            />
+            <Stat value={city} label="Based In" valueClassName={statClass} />
             <div className="ml-auto hidden lg:flex items-center gap-2">
               <RegistrationMark className="w-5 h-5 text-foreground/20" />
             </div>
           </div>
         </section>
 
-        {/* ── Section 01: Philosophy ───────────────────────────────────── */}
-        <section className="py-20 lg:py-28 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center border-b border-foreground/10">
-          {/* Text — left */}
-          <div className="order-2 lg:order-1 flex flex-col gap-6">
-            <IndexLabel>01 / What Sets Us Apart</IndexLabel>
-
-            <h2 className="font-display font-black text-[clamp(3rem,8vw,5.5rem)] uppercase leading-[0.9] text-text-primary">
-              Quality Over
-              <br />
-              Volume<span className="text-gold">.</span>
-            </h2>
-
-            <div className="space-y-4 text-text-secondary leading-relaxed max-w-[68ch]">
-              <p>
-                We&apos;re a shop that cares about consistency and quality — not just
-                spitting out volume. We take extra care with your files so the
-                final print is something we&apos;re proud of too.
-              </p>
-              <p>
-                Our entire staff is made up of artists and musicians who
-                understand the need for top-notch merch. Whether you&apos;re doing
-                full-color artwork or a single-color strike, the same attention
-                and care goes into everything we produce.
-              </p>
-            </div>
-
-            {/* Callout */}
-            <div className="mt-2 border-l-4 border-gold pl-5">
-              <p className="text-text-primary font-semibold">
-                Every job is personally overseen by our owner.
-              </p>
-              <p className="text-sm text-text-tertiary mt-1">
-                Not a production line — a print shop with standards.
-              </p>
-            </div>
-          </div>
-
-          {/* Photo — right */}
-          <div className="order-1 lg:order-2">
+        {/* ── Contact sheet ─────────────────────────────────────────────── */}
+        <div className="py-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-5">
+          {/* 01 What sets us apart */}
+          <div className="lg:col-span-7">
             <PhotoFrame
-              src="/images/about01.jpg"
-              alt="Inside the Antibroadcasting print shop"
-              priority
-              catalogLabel="File · Shop_01.tif"
+              photo={apart.photo}
+              sizes="(min-width: 1024px) 58vw, 100vw"
             />
           </div>
-        </section>
+          <section
+            aria-labelledby="apart-heading"
+            className={`lg:col-span-5 ${TILE}`}
+          >
+            <IndexLabel>01 / {apart.eyebrow}</IndexLabel>
+            <h2 id="apart-heading" className={H2}>
+              {apart.heading}
+              <span className="text-gold">.</span>
+            </h2>
+            <Paragraphs items={apart.paragraphs} />
+            {apart.pullLine && (
+              <p className="font-display font-black uppercase text-xl text-text-primary">
+                {apart.pullLine}
+              </p>
+            )}
+          </section>
 
-        {/* ── Section 02: Founder story ────────────────────────────────── */}
-        <section className="py-20 lg:py-28 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center border-b border-foreground/10">
-          {/* Photo — left */}
-          <div>
+          {/* 02 The story */}
+          <section
+            aria-labelledby="story-heading"
+            className={`lg:col-span-5 order-4 lg:order-3 ${TILE}`}
+          >
+            <IndexLabel>02 / {story.eyebrow}</IndexLabel>
+            <h2 id="story-heading" className={H2}>
+              {story.heading}
+              <span className="text-gold">.</span>
+            </h2>
+            <Paragraphs items={story.paragraphs} />
+          </section>
+          <div className="lg:col-span-7 order-3 lg:order-4">
             <PhotoFrame
-              src="/images/about02.jpg"
-              alt="Chris at the press"
-              catalogLabel="File · Press_02.tif"
+              photo={story.photo}
+              sizes="(min-width: 1024px) 58vw, 100vw"
             />
           </div>
 
-          {/* Text — right */}
-          <div className="flex flex-col gap-6">
-            <IndexLabel>02 / The Story</IndexLabel>
-
-            <h2 className="font-display font-black uppercase text-[clamp(3rem,8vw,5.5rem)] leading-[0.9] text-text-primary">
-              Built From
-              <br />
-              the Ground Up<span className="text-gold">.</span>
-            </h2>
-
-            <div className="space-y-4 text-text-secondary leading-relaxed max-w-[60ch]">
-              <p>
-                Antibroadcasting was incorporated in 2005. Our owner, Chris,
-                grew up working alongside his uncle and father at their shop in
-                Minot, North Dakota — back when rubylith, hand-cut stencils, and
-                hand-stretched 2×2&Prime; screens were still standard.
-              </p>
-              <p>
-                Over time, he began slowly acquiring his own equipment and
-                building his own practice. Today he brings over 20 years of
-                hands-on screen printing experience to every job that comes
-                through the shop.
-              </p>
-            </div>
-
-            {/* Founded stats */}
-            <div className="mt-2 flex items-end gap-10 pt-6 border-t border-foreground/10">
-              {[
-                { value: "2005", label: "Year Founded" },
-                { value: "20+", label: "Years Experience" },
-              ].map((stat) => (
-                <Stat
-                  key={stat.label}
-                  value={stat.value}
-                  label={stat.label}
-                  valueClassName="text-[clamp(2.5rem,5vw,3.5rem)]"
-                />
-              ))}
-            </div>
+          {/* 03 On the floor */}
+          <div className="lg:col-span-4 order-5">
+            <PhotoFrame
+              photo={floor.photoA}
+              sizes="(min-width: 1024px) 33vw, 100vw"
+            />
           </div>
-        </section>
+          <div className="lg:col-span-4 order-6">
+            <PhotoFrame
+              photo={floor.photoB}
+              sizes="(min-width: 1024px) 33vw, 100vw"
+            />
+          </div>
+          <section
+            aria-labelledby="floor-heading"
+            className={`lg:col-span-4 order-7 ${TILE}`}
+          >
+            <IndexLabel>03 / {floor.eyebrow}</IndexLabel>
+            <h2 id="floor-heading" className={H2}>
+              {floor.heading}
+              <span className="text-gold">.</span>
+            </h2>
+            <Paragraphs items={floor.paragraphs} />
+          </section>
+          <div className="lg:col-span-12 order-8">
+            <PhotoFrame
+              photo={about.featurePhoto}
+              aspect="aspect-4/3 md:aspect-21/9"
+              sizes="100vw"
+            />
+          </div>
 
-        {/* ── Section 03: Who we work with ─────────────────────────────── */}
-        <section className="py-20 lg:py-28">
-          <IndexLabel className="mb-12">03 / Who We Work With</IndexLabel>
+          {/* 04 Off the press */}
+          {work.photos.length > 0 && (
+            <div className="lg:col-span-12 order-9 mt-4">
+              <IndexLabel className="mb-4">04 / {work.eyebrow}</IndexLabel>
+              <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-5">
+                {work.photos.map((photo, i) => (
+                  <li
+                    key={`${photo.src}-${i}`}
+                    className={
+                      work.photos.length % 2 === 1 &&
+                      i === work.photos.length - 1
+                        ? "col-span-2 sm:col-span-1"
+                        : ""
+                    }
+                  >
+                    <PhotoFrame
+                      photo={photo}
+                      aspect="aspect-square"
+                      sizes="(min-width: 1024px) 20vw, 50vw"
+                    />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+
+        {/* ── 05 Who we work with ───────────────────────────────────────── */}
+        <section className="py-20 lg:py-28 border-t border-foreground/10">
+          <IndexLabel className="mb-12">05 / {workWith.eyebrow}</IndexLabel>
 
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10 lg:gap-20 items-start">
             <h2 className="font-display font-black text-[clamp(3rem,8vw,5rem)] leading-[0.9] text-text-primary uppercase">
-              Anyone Who
-              <br />
-              Needs Great
-              <br />
-              Prints<span className="text-gold">.</span>
+              {workWith.headingLines.map((line, i) => (
+                <span key={i}>
+                  {line}
+                  {i < workWith.headingLines.length - 1 && <br />}
+                </span>
+              ))}
+              <span className="text-gold">.</span>
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-foreground/10">
-              {[
-                {
-                  title: "Bands & Musicians",
-                  body: "Merch that holds up on the road and looks good doing it. We know what the scene needs.",
-                },
-                {
-                  title: "Local Artists",
-                  body: "Limited runs, specialty inks, and the care your work deserves. Artist-to-artist.",
-                },
-                {
-                  title: "Events & Organizations",
-                  body: "Staff shirts, event tees, and promo apparel — on time and on spec.",
-                },
-                {
-                  title: "Businesses & Nonprofits",
-                  body: "From single-color work-wear to full-color branded pieces. We work with all types.",
-                },
-              ].map((item) => (
+              {workWith.items.map((item) => (
                 <div
                   key={item.title}
                   className="relative group bg-background overflow-hidden p-8 flex flex-col gap-3"
@@ -252,7 +252,7 @@ export default async function AboutPage() {
                       .
                     </span>
                   </h3>
-                  <p className="relative text-sm text-text-secondary leading-relaxed group-hover:text-ink/70 transition-colors duration-300">
+                  <p className="relative text-base text-text-secondary leading-relaxed group-hover:text-ink/70 transition-colors duration-300">
                     {item.body}
                   </p>
                 </div>

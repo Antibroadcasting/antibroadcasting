@@ -24,6 +24,58 @@ const githubStorage = process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB_ENABLED
     } as const)
   : null;
 
+// ── About page building blocks ───────────────────────────────────────────
+// Photos live in public/images/about. Resize to ~2048px wide before
+// uploading — Keystatic stores the file exactly as given.
+const aboutPhoto = (label: string) =>
+  fields.object(
+    {
+      image: fields.image({
+        label: "Photo",
+        description: "About 2048px wide, JPG. Keystatic does not resize uploads.",
+        directory: "public/images/about",
+        publicPath: "/images/about",
+        validation: { isRequired: true },
+      }),
+      alt: fields.text({
+        label: "Alt text",
+        description:
+          "Describe what is in the photo for screen readers. Say what is visible, not what it means.",
+        multiline: true,
+        validation: { isRequired: true },
+      }),
+    },
+    { label },
+  );
+
+const aboutCopyFields = {
+  eyebrow: fields.text({
+    label: "Section label",
+    description:
+      'Small label above the heading, e.g. "What Sets Us Apart". The number is added automatically.',
+    validation: { isRequired: true },
+  }),
+  heading: fields.text({
+    label: "Heading",
+    description:
+      "Leave off the final period — the gold dot is added automatically.",
+    validation: { isRequired: true },
+  }),
+  paragraphs: fields.array(
+    fields.text({
+      label: "Paragraph",
+      multiline: true,
+      validation: { isRequired: true },
+    }),
+    {
+      label: "Paragraphs",
+      description: "Keep each one to a few sentences. Drag to reorder.",
+      itemLabel: (props) => props.value?.slice(0, 50) || "Paragraph",
+      validation: { length: { min: 1 } },
+    },
+  ),
+};
+
 export default config({
   // Falls back to local storage until NEXT_PUBLIC_KEYSTATIC_GITHUB_ENABLED
   // (and the KEYSTATIC_GITHUB_*/KEYSTATIC_SECRET env vars) are set — see
@@ -176,6 +228,110 @@ export default config({
   },
 
   singletons: {
+    about: singleton({
+      label: "About Page",
+      path: "content/about",
+      format: { data: "json" },
+      schema: {
+        stats: fields.object(
+          {
+            foundedYear: fields.number({
+              label: "Year founded",
+              validation: { isRequired: true },
+            }),
+            yearsExperience: fields.text({
+              label: "Years of experience",
+              description: 'Shown exactly as typed, e.g. "20+".',
+              defaultValue: "20+",
+              validation: { isRequired: true },
+            }),
+          },
+          { label: "Stats" },
+        ),
+
+        apart: fields.object(
+          {
+            ...aboutCopyFields,
+            pullLine: fields.text({
+              label: "Bold closing line",
+              description: "Short statement shown in display type under the paragraphs.",
+            }),
+            photo: aboutPhoto("Photo beside this text"),
+          },
+          { label: "Block 1 — What sets us apart" },
+        ),
+
+        story: fields.object(
+          {
+            ...aboutCopyFields,
+            photo: aboutPhoto("Photo beside this text"),
+          },
+          { label: "Block 2 — The story" },
+        ),
+
+        floor: fields.object(
+          {
+            ...aboutCopyFields,
+            photoA: aboutPhoto("Photo — left"),
+            photoB: aboutPhoto("Photo — right"),
+          },
+          { label: "Block 3 — On the floor" },
+        ),
+
+        featurePhoto: aboutPhoto("Full-width photo (below block 3)"),
+
+        work: fields.object(
+          {
+            eyebrow: fields.text({
+              label: "Section label",
+              description: 'e.g. "Off the Press".',
+              validation: { isRequired: true },
+            }),
+            photos: fields.array(aboutPhoto("Finished piece"), {
+              label: "Finished work photos",
+              description: "Up to 10. Five fills one row on wide screens.",
+              itemLabel: (props) => props.fields.alt.value?.slice(0, 40) || "Photo",
+              validation: { length: { max: 10 } },
+            }),
+          },
+          { label: "Finished work strip" },
+        ),
+
+        workWith: fields.object(
+          {
+            eyebrow: fields.text({
+              label: "Section label",
+              description: 'e.g. "Who We Work With".',
+              validation: { isRequired: true },
+            }),
+            heading: fields.text({
+              label: "Heading",
+              description:
+                "Each new line becomes a line break. Leave off the final period — the gold dot is added automatically.",
+              multiline: true,
+              validation: { isRequired: true },
+            }),
+            items: fields.array(
+              fields.object({
+                title: fields.text({ label: "Title", validation: { isRequired: true } }),
+                body: fields.text({
+                  label: "Description",
+                  multiline: true,
+                  validation: { isRequired: true },
+                }),
+              }),
+              {
+                label: "Cards",
+                description: "Shown two across; four fills the grid evenly.",
+                itemLabel: (props) => props.fields.title.value || "Card",
+              },
+            ),
+          },
+          { label: "Who we work with" },
+        ),
+      },
+    }),
+
     siteInfo: singleton({
       label: "Site Info",
       path: "content/site-info",
