@@ -157,18 +157,20 @@ export function Footer({ siteInfo }: { siteInfo: SiteInfo }) {
           </span> */}
           <ThemeToggle />
           <div className="flex items-center gap-4">
-            <TransitionLink
-              href="/privacy"
+            {/* Plain anchors, not Link: these only change the URL hash, which
+                opens PoliciesModal on whatever page the visitor is on. */}
+            <a
+              href="#privacy"
               className={`tap-target font-mono text-3xs uppercase tracking-widest text-text-tertiary hover:text-text-secondary transition-colors ${FOCUS_RING}`}
             >
               Privacy
-            </TransitionLink>
-            <TransitionLink
-              href="/terms"
+            </a>
+            <a
+              href="#terms"
               className={`tap-target font-mono text-3xs uppercase tracking-widest text-text-tertiary hover:text-text-secondary transition-colors ${FOCUS_RING}`}
             >
               Terms
-            </TransitionLink>
+            </a>
           </div>
         </div>
       </div>

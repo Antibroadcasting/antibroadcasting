@@ -518,8 +518,11 @@ body {
   color: var(--foreground);
 }
 
-/* ─── Lightbox <dialog> ──────────────────────────────────────────────────── */
-dialog.lightbox {
+/* ─── Lightbox + policies <dialog> ───────────────────────────────────────── */
+/* Both are full-viewport flex shells over a dark blurred backdrop; the visible
+   panel is a child, so clicks on the dialog itself are backdrop clicks. */
+dialog.lightbox,
+dialog.policies-dialog {
   position: fixed;
   inset: 0;
   width: 100vw;
@@ -535,10 +538,23 @@ dialog.lightbox {
   justify-content: center;
   overflow: hidden;
 }
-dialog.lightbox::backdrop {
+dialog.lightbox::backdrop,
+dialog.policies-dialog::backdrop {
   /* neutral-950 at 92% opacity — CSS var() refs can't take /alpha modifiers */
   background: oklch(12% 0.008 40 / 0.96);
   backdrop-filter: blur(8px);
+}
+
+/* Entry-only fade (the reduced-motion rule below zeroes the duration). The
+   dialog is unmounted on close, so there's no exit transition. */
+dialog.policies-dialog[open] {
+  animation: policies-dialog-in 200ms ease-out;
+}
+@keyframes policies-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
 }
 
 /* Extends the hit area to 44×44 without changing layout. Only grows small

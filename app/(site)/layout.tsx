@@ -3,6 +3,7 @@ import { Footer } from "@/components/layout/Footer";
 import { PageTransitionProvider } from "@/components/layout/PageTransitionProvider";
 import { MainChrome } from "@/components/layout/MainChrome";
 import { AlertBanner } from "@/components/ui/AlertBanner";
+import { PoliciesModal } from "@/components/policies/PoliciesModal";
 import { getSiteInfo } from "@/lib/get-site-info";
 import { getActiveAlert } from "@/lib/get-active-alert";
 
@@ -32,6 +33,8 @@ export default async function SiteLayout({
         <MainChrome>{children}</MainChrome>
         <Footer siteInfo={siteInfo} />
       </div>
+      {/* Privacy / Terms — opened by the #privacy and #terms URL hashes */}
+      <PoliciesModal />
     </PageTransitionProvider>
   );
 }

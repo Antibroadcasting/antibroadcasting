@@ -73,6 +73,12 @@ const nextConfig: NextConfig = {
       { source: "/promos/", destination: "/how-it-works", permanent: true },
       { source: "/about-us", destination: "/about", permanent: true },
       { source: "/about-us/", destination: "/about", permanent: true },
+      // Privacy/Terms are now a modal opened by a URL hash — keep old links
+      // (and any URLs registered with third-party services) working.
+      { source: "/privacy", destination: "/#privacy", permanent: true },
+      { source: "/privacy/", destination: "/#privacy", permanent: true },
+      { source: "/terms", destination: "/#terms", permanent: true },
+      { source: "/terms/", destination: "/#terms", permanent: true },
       { source: "/portfolio/", destination: "/portfolio", permanent: true },
     ];
   },
