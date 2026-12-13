@@ -86,16 +86,28 @@ export default async function UpdatePage({
                 heading: ({ level, children }) => {
                   const Tag = `h${level}` as "h2" | "h3";
                   return (
-                    <Tag className="font-display font-black uppercase text-text-primary mt-10 mb-4">
+                    <Tag
+                      className={`font-display font-black uppercase text-text-primary leading-[0.95] mt-12 mb-4 ${
+                        level === 2 ? "text-3xl md:text-4xl" : "text-2xl"
+                      }`}
+                    >
                       {children}
                     </Tag>
                   );
                 },
                 list: ({ type, children }) => {
                   const Tag = type === "ordered" ? "ol" : "ul";
+                  // DocumentRenderer hands over the items' contents, not <li>s;
+                  // without wrapping them there are no bullets or numbers.
                   return (
-                    <Tag className="list-disc list-inside text-text-secondary leading-relaxed mb-6 flex flex-col gap-2">
-                      {children}
+                    <Tag
+                      className={`${type === "ordered" ? "list-decimal" : "list-disc"} pl-5 marker:text-text-accent text-text-secondary leading-relaxed mb-6 flex flex-col gap-2`}
+                    >
+                      {children.map((child, i) => (
+                        <li key={i} className="pl-1">
+                          {child}
+                        </li>
+                      ))}
                     </Tag>
                   );
                 },
