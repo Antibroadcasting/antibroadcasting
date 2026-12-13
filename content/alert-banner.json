@@ -3,8 +3,8 @@
   "content": {
     "discriminant": "message",
     "value": {
-      "title": "Sorry to mention this since fall hasn't hit yet but …",
-      "message": "NOW BOOKING HOLIDAY 2026! Yes, we know, not yet. We get it but we also warned you. Get your orders in now!",
+      "title": "Sorry to mention this since spring is a ways off but …",
+      "message": "NOW BOOKING SPRING 2027! Yes, we know, not yet. We get it but we also warned you. Get your orders in now!",
       "dismissible": true,
       "ctaLabel": "Get a Quote",
       "ctaHref": "/contact"
