@@ -73,7 +73,7 @@ export default async function UpdatePage({
           </div>
         )}
 
-        <div className="max-w-[70ch]">
+        <div className="max-w-[70ch] mx-auto">
           <DocumentRenderer
             document={content}
             renderers={{
