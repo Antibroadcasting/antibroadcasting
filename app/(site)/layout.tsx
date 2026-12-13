@@ -7,6 +7,12 @@ import { PoliciesModal } from "@/components/policies/PoliciesModal";
 import { getSiteInfo } from "@/lib/get-site-info";
 import { getActiveAlert } from "@/lib/get-active-alert";
 
+// These pages are prerendered, so the alert and promo "expiresAt" dates are
+// only compared against the clock when a page is built. Re-render hourly so
+// an expired alert or promo drops off without waiting for a deploy. Must be
+// a literal number — Next reads it statically.
+export const revalidate = 3600;
+
 export default async function SiteLayout({
   children,
 }: {
