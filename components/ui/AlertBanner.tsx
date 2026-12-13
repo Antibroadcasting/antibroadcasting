@@ -3,6 +3,8 @@
 import type { CSSProperties } from "react";
 import { TransitionLink } from "@/components/layout/TransitionLink";
 import { PulseDot } from "@/components/ui/PulseDot";
+import { linkVariants } from "@/components/ui/link-styles";
+import { cn } from "@/lib/cn";
 import type { ActiveAlert } from "@/lib/get-active-alert";
 import { useAlertVisible, dismissAlert } from "@/lib/alert-visibility";
 
@@ -88,7 +90,11 @@ export function AlertBanner({ alert }: { alert: ActiveAlert }) {
       {alert.ctaLabel && alert.ctaHref && (
         <TransitionLink
           href={alert.ctaHref}
-          className="tap-target font-mono text-xs uppercase tracking-widest underline hover:no-underline text-text-warning shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg-warning"
+          // Warning-tinted surface: color and ring offset are the banner's own.
+          className={cn(
+            linkVariants({ variant: "current" }),
+            "tap-target font-mono text-xs uppercase tracking-widest text-text-warning shrink-0 focus-visible:ring-offset-bg-warning",
+          )}
         >
           {alert.ctaLabel}
         </TransitionLink>

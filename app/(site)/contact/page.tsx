@@ -7,6 +7,7 @@ import { IndexLabel } from "@/components/ui/IndexLabel";
 import { PulseDot } from "@/components/ui/PulseDot";
 import { PageBreadcrumb } from "@/components/ui/PageBreadcrumb";
 import { InstagramIcon, FacebookIcon, XIcon } from "@/components/ui/Icons";
+import { linkVariants } from "@/components/ui/link-styles";
 
 export async function generateMetadata(): Promise<Metadata> {
   const siteInfo = await getSiteInfo();
@@ -92,7 +93,7 @@ export default async function ContactPage() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`${contact.address.street} ${contact.address.city}, ${contact.address.state} ${contact.address.zip}, opens in Google Maps in a new tab`}
-              className="tap-target flex flex-col gap-1 mb-6 self-start font-mono text-xs uppercase tracking-widest text-text-tertiary hover:text-text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className={`tap-target flex flex-col gap-1 mb-6 self-start text-xs ${linkVariants({ variant: "quietMono" })}`}
             >
               <span>{contact.address.street}</span>{" "}
               <span>
@@ -105,13 +106,13 @@ export default async function ContactPage() {
             <div className="flex flex-col gap-2 mb-6">
               <a
                 href={contact.phoneHref}
-                className="tap-target font-mono text-xs uppercase tracking-widest text-text-accent hover:text-text-primary transition-colors self-start"
+                className={`tap-target self-start text-xs ${linkVariants({ variant: "emphasis" })}`}
               >
                 {contact.phone}
               </a>
               <a
                 href={`mailto:${contact.email}`}
-                className="tap-target font-mono text-xs uppercase tracking-widest text-text-accent hover:text-text-primary transition-colors self-start"
+                className={`tap-target self-start text-xs ${linkVariants({ variant: "emphasis" })}`}
               >
                 {contact.email}
               </a>
@@ -137,7 +138,7 @@ export default async function ContactPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram (opens in new tab)"
-                className="font-mono text-xs uppercase tracking-widest text-text-secondary hover:text-text-accent transition-colors flex items-center gap-2"
+                className={`flex items-center gap-2 text-xs ${linkVariants({ variant: "quietMono" })}`}
               >
                 <InstagramIcon className="w-4 h-4" />
                 <span>Instagram</span>
@@ -147,7 +148,7 @@ export default async function ContactPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook (opens in new tab)"
-                className="font-mono text-xs uppercase tracking-widest text-text-secondary hover:text-text-accent transition-colors flex items-center gap-2"
+                className={`flex items-center gap-2 text-xs ${linkVariants({ variant: "quietMono" })}`}
               >
                 <FacebookIcon className="w-4 h-4" />
                 <span>Facebook</span>
@@ -157,7 +158,7 @@ export default async function ContactPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="X / Twitter (opens in new tab)"
-                className="font-mono text-xs uppercase tracking-widest text-text-secondary hover:text-text-accent transition-colors flex items-center gap-2"
+                className={`flex items-center gap-2 text-xs ${linkVariants({ variant: "quietMono" })}`}
               >
                 <XIcon className="w-4 h-4" />
                 <span>X / Twitter</span>

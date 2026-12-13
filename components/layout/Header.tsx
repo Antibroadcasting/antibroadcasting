@@ -406,7 +406,7 @@ export function Header({
           <div className="flex flex-wrap items-center justify-between gap-x-8 px-4 gap-y-1.5">
             <a
               href={siteInfo.contact.phoneHref}
-              className="tap-target font-mono text-xs uppercase tracking-widest text-text-menu-dim hover:text-text-menu transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-focus-ring"
+              className="tap-target font-mono text-xs uppercase tracking-widest text-text-menu-dim hover:text-text-menu transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-bg-menu"
               aria-label={`Call ${siteInfo.contact.phone}`}
             >
               {siteInfo.contact.phone}

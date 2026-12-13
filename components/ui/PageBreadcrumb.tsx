@@ -1,4 +1,5 @@
 import { TransitionLink } from "@/components/layout/TransitionLink";
+import { linkVariants } from "@/components/ui/link-styles";
 
 interface PageBreadcrumbProps {
   /** The current page label shown as the last crumb. */
@@ -31,7 +32,7 @@ export function PageBreadcrumb({
           <li>
             <TransitionLink
               href="/"
-              className="tap-target font-mono text-xs uppercase tracking-widest text-text-tertiary hover:text-text-accent transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className={`tap-target text-xs ${linkVariants({ variant: "quietMono" })}`}
             >
               Home
             </TransitionLink>

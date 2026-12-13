@@ -3,6 +3,7 @@ import { DocumentRenderer } from "@keystatic/core/renderer";
 import { TransitionLink } from "@/components/layout/TransitionLink";
 import { buttonVariants } from "@/components/ui/Button";
 import { RegistrationMark } from "@/components/ui/RegistrationMark";
+import { RichLink } from "@/components/ui/RichLink";
 import type { ActivePromo } from "@/lib/get-active-promo";
 
 export function PromoBanner({ promo }: { promo: ActivePromo }) {
@@ -49,12 +50,7 @@ export function PromoBanner({ promo }: { promo: ActivePromo }) {
                 },
                 inline: {
                   link: ({ children, href }) => (
-                    <a
-                      href={href}
-                      className="text-text-accent underline hover:no-underline"
-                    >
-                      {children}
-                    </a>
+                    <RichLink href={href}>{children}</RichLink>
                   ),
                   bold: ({ children }) => (
                     <strong className="font-bold">{children}</strong>

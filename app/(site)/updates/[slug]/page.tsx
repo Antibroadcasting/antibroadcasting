@@ -5,6 +5,7 @@ import { DocumentRenderer } from "@keystatic/core/renderer";
 import { siteConfig } from "@/lib/site-config";
 import { getPage, getPages } from "@/lib/get-pages";
 import { PageBreadcrumb } from "@/components/ui/PageBreadcrumb";
+import { RichLink } from "@/components/ui/RichLink";
 import { IndexLabel } from "@/components/ui/IndexLabel";
 import { Stat } from "@/components/ui/Stat";
 import { CornerBrackets } from "@/components/ui/CornerBrackets";
@@ -101,12 +102,7 @@ export default async function UpdatePage({
               },
               inline: {
                 link: ({ children, href }) => (
-                  <a
-                    href={href}
-                    className="text-text-accent underline hover:no-underline"
-                  >
-                    {children}
-                  </a>
+                  <RichLink href={href}>{children}</RichLink>
                 ),
                 bold: ({ children }) => (
                   <strong className="font-bold">{children}</strong>

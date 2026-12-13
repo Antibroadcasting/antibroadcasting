@@ -7,6 +7,7 @@ import { FileUpload } from "@/components/ui/FileUpload";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { Textarea } from "@/components/ui/Textarea";
+import { linkVariants } from "@/components/ui/link-styles";
 import { quoteFormFieldsSchema } from "@/lib/quote-request-schema";
 
 const MAX_ARTWORK_FILES = 5;
@@ -303,7 +304,7 @@ export function QuoteForm({
           No art yet? No problem — you can submit without it. Check our{" "}
           <a
             href="/how-it-works#art-requirements"
-            className="text-text-accent underline hover:text-text-primary hover:no-underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className={linkVariants({ variant: "inline" })}
           >
             artwork requirements
           </a>{" "}
@@ -360,7 +361,7 @@ export function QuoteForm({
             email us directly at{" "}
             <a
               href={emailHref}
-              className="text-text-accent hover:text-text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className={linkVariants({ variant: "inline" })}
             >
               {email}
             </a>

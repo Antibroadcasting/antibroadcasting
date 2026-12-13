@@ -6,12 +6,10 @@ import { RegistrationMark } from "@/components/ui/RegistrationMark";
 import { TransitionLink } from "./TransitionLink";
 import { ThemeToggle } from "../ui/ThemeToggle";
 import { buttonVariants } from "../ui/Button";
+import { linkVariants } from "../ui/link-styles";
 import { InstagramIcon, FacebookIcon, XIcon } from "@/components/ui/Icons";
 
-const FOCUS_RING =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
-
-const COL_LINK = `relative text-sm text-text-secondary hover:text-text-accent transition-colors py-1 self-start ${FOCUS_RING}`;
+const COL_LINK = `relative py-1 self-start ${linkVariants({ variant: "quiet" })}`;
 
 export function Footer({ siteInfo }: { siteInfo: SiteInfo }) {
   return (
@@ -161,13 +159,13 @@ export function Footer({ siteInfo }: { siteInfo: SiteInfo }) {
                 opens PoliciesModal on whatever page the visitor is on. */}
             <a
               href="#privacy"
-              className={`tap-target font-mono text-3xs uppercase tracking-widest text-text-tertiary hover:text-text-secondary transition-colors ${FOCUS_RING}`}
+              className={`tap-target text-3xs ${linkVariants({ variant: "quietMono" })}`}
             >
               Privacy
             </a>
             <a
               href="#terms"
-              className={`tap-target font-mono text-3xs uppercase tracking-widest text-text-tertiary hover:text-text-secondary transition-colors ${FOCUS_RING}`}
+              className={`tap-target text-3xs ${linkVariants({ variant: "quietMono" })}`}
             >
               Terms
             </a>

@@ -18,6 +18,8 @@ import {
   FacebookIcon,
   XIcon,
 } from "@/components/ui/Icons";
+import { linkVariants } from "@/components/ui/link-styles";
+import { cn } from "@/lib/cn";
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
@@ -117,7 +119,7 @@ export default function StyleGuide() {
             <a
               key={s.id}
               href={`#${s.id}`}
-              className="font-mono text-xs uppercase tracking-widest text-text-tertiary hover:text-text-accent transition-colors whitespace-nowrap"
+              className={`whitespace-nowrap text-xs ${linkVariants({ variant: "quietMono" })}`}
             >
               {s.label}
             </a>
@@ -433,7 +435,6 @@ export default function StyleGuide() {
           <Button variant="neutral">Neutral</Button>
           <Button variant="outline">Outline</Button>
           <Button variant="ghost">Ghost</Button>
-          <Button variant="link">Link</Button>
           <Button variant="destructive">Destructive</Button>
         </div>
 
@@ -443,6 +444,100 @@ export default function StyleGuide() {
           <Button variant="primary" size="md">Medium</Button>
           <Button variant="primary" size="lg">Large</Button>
           <Button variant="primary" disabled>Disabled</Button>
+        </div>
+
+        {/* Links */}
+        <SubHead>Links</SubHead>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8 max-w-4xl mb-8">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-widest text-text-tertiary mb-2">
+              Inline
+            </p>
+            <p className="text-text-secondary leading-relaxed mb-2">
+              No art yet? Check our{" "}
+              <a href="#components" className={linkVariants({ variant: "inline" })}>
+                artwork requirements
+              </a>{" "}
+              before you send files.
+            </p>
+            <p className="text-sm text-text-tertiary">
+              In sentences and CMS copy (use RichLink for CMS renderers).
+              Accent, always underlined; hover heavies the underline, it never
+              removes it.
+            </p>
+          </div>
+          <div>
+            <p className="font-mono text-xs uppercase tracking-widest text-text-tertiary mb-2">
+              Current color
+            </p>
+            <p className="bg-bg-warning px-3 py-2 mb-2 text-sm text-text-warning">
+              Sorry to mention this since fall hasn&apos;t hit yet.{" "}
+              <a
+                href="#components"
+                className={cn(
+                  linkVariants({ variant: "current" }),
+                  "font-mono text-xs uppercase tracking-widest focus-visible:ring-offset-bg-warning",
+                )}
+              >
+                Get a quote
+              </a>
+            </p>
+            <p className="text-sm text-text-tertiary">
+              Underlined like inline, but the color is the surface&apos;s own —
+              tinted banners where accent would clash. Pass the matching
+              ring-offset.
+            </p>
+          </div>
+          <div>
+            <p className="font-mono text-xs uppercase tracking-widest text-text-tertiary mb-2">
+              Quiet
+            </p>
+            <div className="flex flex-col gap-1 mb-2">
+              <a href="#components" className={`self-start py-1 ${linkVariants({ variant: "quiet" })}`}>
+                3715 Oregon Ave S #5
+              </a>
+              <a href="#components" className={`self-start py-1 ${linkVariants({ variant: "quiet" })}`}>
+                Instagram
+              </a>
+            </div>
+            <p className="text-sm text-text-tertiary">
+              Sans, body size, for footer columns. Secondary; hover → accent.
+            </p>
+          </div>
+          <div>
+            <p className="font-mono text-xs uppercase tracking-widest text-text-tertiary mb-2">
+              Quiet mono
+            </p>
+            <div className="flex items-center gap-4 mb-2">
+              <a href="#components" className={`text-xs ${linkVariants({ variant: "quietMono" })}`}>
+                Home
+              </a>
+              <a href="#components" className={`text-3xs ${linkVariants({ variant: "quietMono" })}`}>
+                Privacy
+              </a>
+            </div>
+            <p className="text-sm text-text-tertiary">
+              Mono uppercase labels: breadcrumb, contact address, social,
+              footer legal. Tertiary; hover → accent. Caller sets the size.
+            </p>
+          </div>
+          <div>
+            <p className="font-mono text-xs uppercase tracking-widest text-text-tertiary mb-2">
+              Emphasis
+            </p>
+            <div className="flex items-center gap-6 mb-2">
+              <a href="#components" className={`text-xs ${linkVariants({ variant: "emphasis" })}`}>
+                612.836.9488
+              </a>
+              <a href="#components" className={`text-xs ${linkVariants({ variant: "emphasis" })}`}>
+                ← View All Work
+              </a>
+            </div>
+            <p className="text-sm text-text-tertiary">
+              Standalone call-outs: phone, email, back and &ldquo;view all&rdquo;.
+              Accent mono; hover → primary and an underline appears.
+            </p>
+          </div>
         </div>
 
         {/* Forms */}

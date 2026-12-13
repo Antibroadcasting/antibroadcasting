@@ -6,6 +6,7 @@ import { RegistrationMark } from "@/components/ui/RegistrationMark";
 import { CtaBand } from "@/components/ui/CtaBand";
 import Link from "next/link";
 import { PageBreadcrumb } from "@/components/ui/PageBreadcrumb";
+import { FOCUS_RING, linkVariants } from "@/components/ui/link-styles";
 
 export const metadata: Metadata = {
   title: "Portfolio",
@@ -85,7 +86,7 @@ export default async function PortfolioPage({
                       : `?category=${cat.value}`
                   }
                   aria-current={isActive ? "true" : undefined}
-                  className={`inline-flex items-center gap-2 min-h-11 px-4 py-1.5 font-mono text-xs uppercase tracking-widest border transition-colors ${
+                  className={`inline-flex items-center gap-2 min-h-11 px-4 py-1.5 font-mono text-xs uppercase tracking-widest border transition-colors ${FOCUS_RING} ${
                     isActive
                       ? "bg-gold text-ink border-gold"
                       : "bg-transparent text-text-secondary border-foreground/20 hover:border-gold hover:text-text-accent"
@@ -162,7 +163,7 @@ function EmptyState({
       {category !== "all" && (
         <Link
           href="/portfolio"
-          className="mt-8 font-mono text-xs uppercase tracking-widest text-text-accent hover:text-text-primary transition-colors"
+          className={`mt-8 text-xs ${linkVariants({ variant: "emphasis" })}`}
         >
           ← View All Work
         </Link>

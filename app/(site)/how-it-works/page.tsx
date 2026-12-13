@@ -9,6 +9,7 @@ import { IndexLabel } from "@/components/ui/IndexLabel";
 import { PulseDot } from "@/components/ui/PulseDot";
 import { CtaBand } from "@/components/ui/CtaBand";
 import { PageBreadcrumb } from "@/components/ui/PageBreadcrumb";
+import { linkVariants } from "@/components/ui/link-styles";
 
 export const metadata: Metadata = {
   title: "How It Works",
@@ -122,18 +123,18 @@ export default async function HowItWorksPage() {
                 Everything you need to know before placing an order — from{" "}
                 <a
                   href="#art-requirements"
-                  className="font-black hover:underline"
+                  className={linkVariants({ variant: "inline" })}
                 >
                   Art Requirements
                 </a>{" "}
                 to{" "}
-                <a href="#faq" className="font-black hover:underline">
+                <a href="#faq" className={linkVariants({ variant: "inline" })}>
                   FAQs
                 </a>
                 . Still have questions?{" "}
                 <TransitionLink
                   href="/contact"
-                  className="font-black hover:underline"
+                  className={linkVariants({ variant: "inline" })}
                 >
                   Just ask.
                 </TransitionLink>
@@ -234,7 +235,7 @@ export default async function HowItWorksPage() {
               Still have questions?{" "}
               <TransitionLink
                 href="/contact"
-                className="text-text-accent hover:text-text-primary transition-colors"
+                className={linkVariants({ variant: "inline" })}
               >
                 Just ask →
               </TransitionLink>

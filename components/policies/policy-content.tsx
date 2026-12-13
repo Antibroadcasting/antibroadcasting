@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { PolicyId } from "@/lib/policies";
+import { linkVariants } from "@/components/ui/link-styles";
 
 // Bump each date manually whenever that policy's text actually changes.
 const PRIVACY_LAST_UPDATED = "April 27, 2026";
@@ -24,7 +25,7 @@ function EmailLink() {
   return (
     <a
       href={`mailto:${CONTACT_EMAIL}`}
-      className="font-medium text-text-primary underline underline-offset-2 hover:text-text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+      className={linkVariants({ variant: "inline" })}
     >
       {CONTACT_EMAIL}
     </a>

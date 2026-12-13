@@ -10,6 +10,7 @@ import {
 import { useBodyScrollLock } from "@/lib/hooks/useBodyScrollLock";
 import { POLICY_IDS, parsePolicyHash, type PolicyId } from "@/lib/policies";
 import { POLICIES } from "./policy-content";
+import { FOCUS_RING } from "@/components/ui/link-styles";
 
 // ─── URL-hash store ───────────────────────────────────────────────────────────
 // The open policy lives in the URL hash (#privacy / #terms) rather than React
@@ -46,9 +47,6 @@ export function PoliciesModal() {
   if (!activeId) return null;
   return <PoliciesDialog activeId={activeId} />;
 }
-
-const FOCUS_RING =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
 
 function PoliciesDialog({ activeId }: { activeId: PolicyId }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
