@@ -117,9 +117,11 @@ export default async function HowItWorksPage() {
             <a href="#faq">FAQs</a>. Still have questions? Just ask.
           </p> */}
           <div className="mt-10 flex flex-wrap items-center gap-6">
-            <div className="flex items-center gap-2">
-              <PulseDot />
-              <span className="font-mono text-sm uppercase tracking-widest text-text-tertiary">
+            <div className="flex items-start gap-3">
+              <span className="mt-2.5 flex">
+                <PulseDot />
+              </span>
+              <span className="text-base leading-relaxed text-text-secondary max-w-[60ch]">
                 Everything you need to know before placing an order — from{" "}
                 <a
                   href="#art-requirements"
