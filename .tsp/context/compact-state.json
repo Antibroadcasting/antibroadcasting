@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "totalCompactCount": 4,
+  "totalCompactCount": 5,
   "sessions": {
     "67c4306c-a4b2-44f6-9b3f-d84af5760aef": {
       "sessionId": "67c4306c-a4b2-44f6-9b3f-d84af5760aef",
@@ -22,9 +22,9 @@
     },
     "a694ddb8-2361-4611-9529-e4fcbcf05c0d": {
       "sessionId": "a694ddb8-2361-4611-9529-e4fcbcf05c0d",
-      "compactCount": 1,
+      "compactCount": 2,
       "firstCompactedAt": "2026-12-13T04:52:41.005Z",
-      "lastCompactedAt": "2026-12-13T04:52:41.005Z",
+      "lastCompactedAt": "2026-12-13T18:22:39.474Z",
       "lastTrigger": "auto",
       "transcriptPath": "/Users/travishall/.claude/projects/-Users-travishall-GitHub-antibroadcasting/a694ddb8-2361-4611-9529-e4fcbcf05c0d.jsonl",
       "cwd": "/Users/travishall/GitHub/antibroadcasting"
@@ -39,5 +39,5 @@
       "cwd": "/Users/travishall/GitHub/antibroadcasting"
     }
   },
-  "updatedAt": "2026-12-13T14:23:24.189Z"
+  "updatedAt": "2026-12-13T18:22:39.474Z"
 }
