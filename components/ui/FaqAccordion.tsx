@@ -95,7 +95,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
                 role="region"
                 aria-labelledby={`faq-question-${item.slug}`}
                 hidden={!isOpen}
-                className="pb-6 pr-8 text-sm text-text-secondary leading-relaxed max-w-2xl"
+                className="pb-7 pr-8 text-base text-text-secondary leading-[1.7] max-w-[62ch]"
               >
                 {item.answer}
               </div>

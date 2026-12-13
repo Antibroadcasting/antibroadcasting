@@ -203,7 +203,7 @@ export function Lightbox({
                 <span className="font-mono text-3xs uppercase tracking-mega text-lightbox-text-dim">
                   Year
                 </span>
-                <span className="font-display font-black uppercase text-[22px] leading-none">
+                <span className="font-display font-black uppercase text-[1.375rem] leading-none">
                   {item.year}
                 </span>
               </div>
@@ -213,7 +213,7 @@ export function Lightbox({
                 <span className="font-mono text-3xs uppercase tracking-mega text-lightbox-text-dim">
                   Colors
                 </span>
-                <span className="font-display font-black uppercase text-[22px] leading-none text-gold">
+                <span className="font-display font-black uppercase text-[1.375rem] leading-none text-gold">
                   {item.colors}
                 </span>
               </div>
@@ -223,7 +223,7 @@ export function Lightbox({
                 <span className="font-mono text-3xs uppercase tracking-mega text-lightbox-text-dim">
                   {categoryLabel}
                 </span>
-                <span className="font-display font-black uppercase text-[22px] leading-none">
+                <span className="font-display font-black uppercase text-[1.375rem] leading-none">
                   {item.category.replace(/-/g, " ")}
                 </span>
               </div>

@@ -516,6 +516,31 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
+  /* next/font defines --font-figtree-sans on <body> (layout.tsx), but
+     Tailwind's --font-sans lives in `@theme inline`, which never emits a
+     runtime variable, so the preflight default never resolved to Figtree and
+     all unclassed text rendered in the system font. Reference the variable
+     here, where it exists. next/font bakes a metric-matched fallback into it. */
+  font-family: var(--font-figtree-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Line breaks. Headings may break inside a word rather than overflow when text
+   is enlarged (rem-based display sizes grow with the user's font setting);
+   `anywhere` also lowers min-content so flex/grid items can shrink. Body copy
+   avoids one-word last lines. Both text-wrap values are progressive. */
+@layer base {
+  h1,
+  h2 {
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  h3 {
+    text-wrap: balance;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
 }
 
 /* ─── Lightbox + policies <dialog> ───────────────────────────────────────── */

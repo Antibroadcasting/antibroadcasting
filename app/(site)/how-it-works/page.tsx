@@ -207,14 +207,14 @@ export default async function HowItWorksPage() {
             <div className="flex flex-col gap-8">
               {artSections.map((section) => (
                 <div key={section.heading}>
-                  <h3 className="font-mono text-xs uppercase tracking-widest text-text-tertiary mb-4 pb-3 border-b border-foreground/10">
+                  <h3 className="font-display font-black uppercase text-2xl leading-none text-text-primary mb-5 pb-3 border-b border-foreground/10">
                     {section.heading}
                   </h3>
-                  <ul className="flex flex-col gap-2.5">
+                  <ul className="flex flex-col gap-3 max-w-[60ch]">
                     {section.items.map((item) => (
                       <li
                         key={item}
-                        className="flex gap-3 items-start text-sm text-text-secondary leading-relaxed"
+                        className="flex gap-3 items-start text-base text-text-secondary leading-[1.65]"
                       >
                         <span
                           aria-hidden="true"

@@ -22,7 +22,7 @@ export function IndexLabel({
     >
       <Comp
         id={id}
-        className="font-mono text-xs uppercase tracking-widest text-text-accent shrink-0"
+        className="font-mono text-xs uppercase tracking-widest text-text-accent min-w-0"
       >
         {children}
       </Comp>
