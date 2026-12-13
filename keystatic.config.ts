@@ -96,7 +96,7 @@ export default config({
     brand: { name: "Antibroadcasting" },
     navigation: {
       Portfolio: ["gallery", "portfolioOrder"],
-      Announcements: ["alertBanner", "promoBanner", "pages"],
+      Announcements: ["alertBanner", "booking", "promoBanner", "pages"],
       "How It Works page": ["faq", "artRequirements"],
       "About & Contact": ["about", "siteInfo"],
     },
@@ -253,6 +253,26 @@ export default config({
             itemLabel: (props) => props.value ?? "Choose a piece",
           },
         ),
+      },
+    }),
+
+    // The gold "Now Booking" badge at the top of the homepage. Lives on its
+    // own (not inside Contact & Shop Details) because it changes every season.
+    booking: singleton({
+      label: "Now Booking Badge",
+      path: "content/booking",
+      format: { data: "json" },
+      schema: {
+        visible: fields.checkbox({
+          label: 'Show the "Now Booking" badge on the homepage',
+          defaultValue: true,
+        }),
+        label: fields.text({
+          label: "Season / label",
+          description:
+            'Shown after "Now Booking —", e.g. "Summer \'26" or "Fall \'26 — Limited Spots".',
+          validation: { isRequired: true },
+        }),
       },
     }),
 
@@ -486,21 +506,6 @@ export default config({
             twitterHandle: fields.text({ label: "X / Twitter handle" }),
           },
           { label: "Social" },
-        ),
-
-        booking: fields.object(
-          {
-            visible: fields.checkbox({
-              label: 'Show "Now Booking" badge on homepage',
-              defaultValue: true,
-            }),
-            label: fields.text({
-              label: '"Now Booking" label text',
-              description: 'e.g. "Summer \'26" or "Fall \'26 — Limited Spots"',
-              defaultValue: "Summer '26",
-            }),
-          },
-          { label: "Booking status" },
         ),
 
         business: fields.object(

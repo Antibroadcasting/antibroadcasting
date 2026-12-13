@@ -48,7 +48,7 @@ function Hero({ siteInfo }: { siteInfo: SiteInfo }) {
         {siteInfo.booking.visible && (
           <TransitionLink
             href="/contact"
-            className="flex items-center gap-2 font-mono text-xs lg:text-sm xl:text-base font-black tracking-widest uppercase text-button-primary-text bg-button-primary-surface px-3 py-1 hover:bg-button-primary-surface-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="flex items-center gap-2 font-mono text-xs lg:text-sm xl:text-base font-black tracking-widest uppercase text-button-primary-text bg-button-primary-surface px-3 py-1 hover:bg-button-primary-surface-hover hover:text-button-primary-text-hover transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
           >
             <PulseDot color="bg-bg-base" opacity="opacity-60" />
             Now Booking — {siteInfo.booking.label}

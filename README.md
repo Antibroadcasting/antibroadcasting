@@ -73,4 +73,5 @@ All content lives in `/content` and is managed via Keystatic:
 - `/content/pages` — freeform update/announcement pages
 - `/content/promo-banner` — active promo banner + queued upcoming promos
 - `/content/alert-banner.json` — sitewide alert banner singleton
+- `/content/booking.json` — the "Now Booking" badge on the homepage (on/off + season label)
 - `/content/site-info.json` — sitewide site info singleton

@@ -2,7 +2,10 @@ import { cache } from "react";
 import { reader } from "@/lib/keystatic";
 
 export const getSiteInfo = cache(async () => {
-  const raw = await reader.singletons.siteInfo.read();
+  const [raw, booking] = await Promise.all([
+    reader.singletons.siteInfo.read(),
+    reader.singletons.booking.read(),
+  ]);
   if (!raw) throw new Error("siteInfo singleton not found in content/site-info.json");
 
   return {
@@ -40,8 +43,10 @@ export const getSiteInfo = cache(async () => {
       },
     },
     booking: {
-      visible: raw.booking.visible ?? true,
-      label: raw.booking.label ?? "Summer '26",
+      // No booking file means nobody has set a season: hide the badge rather
+      // than show a stale one.
+      visible: booking?.visible ?? false,
+      label: booking?.label ?? "",
     },
     business: {
       minimumOrder: raw.business.minimumOrder ?? 50,

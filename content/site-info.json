@@ -22,10 +22,6 @@
     "twitterUrl": "https://x.com/mplsprinting",
     "twitterHandle": "@mplsprinting"
   },
-  "booking": {
-    "visible": true,
-    "label": "Spring '27"
-  },
   "business": {
     "minimumOrder": 50,
     "turnaroundDays": "7–10",
