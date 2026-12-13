@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Keystatic CMS",
+  title: "Site Editor",
   robots: { index: false, follow: false },
 };
 

@@ -24,6 +24,14 @@ const githubStorage = process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB_ENABLED
     } as const)
   : null;
 
+// The slug is the last part of the page's web address. Keystatic always shows
+// the field, so say plainly that it is safe to leave alone.
+const slugOptions = {
+  label: "Web address ending",
+  description:
+    "Filled in automatically from the title. Leave it as is unless you need a specific web address.",
+};
+
 // ── About page building blocks ───────────────────────────────────────────
 // Photos live in public/images/about. Resize to ~2048px wide before
 // uploading — Keystatic stores the file exactly as given.
@@ -81,25 +89,46 @@ export default config({
   // (and the KEYSTATIC_GITHUB_*/KEYSTATIC_SECRET env vars) are set — see
   // docs/keystatic-github-mode-migration.md before setting them.
   storage: githubStorage ?? { kind: "local" },
+  // Sidebar and dashboard are grouped by where the content shows up on the
+  // public site, not by how Keystatic stores it. Every collection and
+  // singleton key below must appear here once: an unknown key throws.
+  ui: {
+    brand: { name: "Antibroadcasting" },
+    navigation: {
+      Portfolio: ["gallery"],
+      Announcements: ["alertBanner", "promoBanner", "pages"],
+      "How It Works page": ["faq", "artRequirements"],
+      "About & Contact": ["about", "siteInfo"],
+    },
+  },
   collections: {
     gallery: collection({
-      label: "Gallery",
+      label: "Portfolio Pieces",
       slugField: "title",
       path: "content/gallery/*",
       format: { data: "json" },
       schema: {
-        title: fields.slug({ name: { label: "Title" } }),
+        title: fields.slug({ name: { label: "Title" }, slug: slugOptions }),
         client: fields.text({ label: "Client / Band / Artist" }),
-        category: fields.text({
+        category: fields.select({
           label: "Category",
           description:
-            "Suggested: band-merch · local-artist · event · business — or add your own.",
+            "Each category used on the portfolio page becomes a filter button there. A new category needs a developer to add it to this list.",
+          options: [
+            { label: "Band merch", value: "band-merch" },
+            { label: "Community organization", value: "community-organization" },
+            { label: "Event", value: "event" },
+            { label: "Local artist", value: "local-artist" },
+            { label: "Business", value: "business" },
+          ],
           defaultValue: "band-merch",
         }),
         image: fields.image({
           label: "Image",
+          description: "Main photo, shown on the portfolio page and in the lightbox.",
           directory: "public/gallery",
           publicPath: "/gallery",
+          validation: { isRequired: true },
         }),
         imageAlt: fields.text({
           label: "Image alt text (optional)",
@@ -121,6 +150,8 @@ export default config({
         ),
         featured: fields.checkbox({
           label: "Feature on homepage",
+          description:
+            "Only 3 featured pieces show on the homepage. If more are ticked, the rest are left out.",
           defaultValue: false,
         }),
         description: fields.text({
@@ -134,12 +165,12 @@ export default config({
     }),
 
     faq: collection({
-      label: "FAQ",
+      label: "Questions & Answers",
       slugField: "question",
       path: "content/faq/*",
       format: { data: "json" },
       schema: {
-        question: fields.slug({ name: { label: "Question" } }),
+        question: fields.slug({ name: { label: "Question" }, slug: slugOptions }),
         answer: fields.text({ label: "Answer", multiline: true }),
         category: fields.select({
           label: "Category",
@@ -158,12 +189,12 @@ export default config({
     }),
 
     artRequirements: collection({
-      label: "Art Requirements",
+      label: "Art File Requirements",
       slugField: "heading",
       path: "content/art-requirements/*",
       format: { data: "json" },
       schema: {
-        heading: fields.slug({ name: { label: "Section heading" } }),
+        heading: fields.slug({ name: { label: "Section heading" }, slug: slugOptions }),
         items: fields.array(
           fields.text({ label: "Item" }),
           {
@@ -177,12 +208,12 @@ export default config({
     }),
 
     pages: collection({
-      label: "Pages",
+      label: "News Articles",
       slugField: "title",
       path: "content/pages/*",
       format: { data: "json" },
       schema: {
-        title: fields.slug({ name: { label: "Title" } }),
+        title: fields.slug({ name: { label: "Title" }, slug: slugOptions }),
         coverImage: fields.image({
           label: "Cover image (optional)",
           directory: "public/pages",
@@ -229,7 +260,7 @@ export default config({
 
   singletons: {
     about: singleton({
-      label: "About Page",
+      label: "About Us page",
       path: "content/about",
       format: { data: "json" },
       schema: {
@@ -333,7 +364,7 @@ export default config({
     }),
 
     siteInfo: singleton({
-      label: "Site Info",
+      label: "Contact & Shop Details",
       path: "content/site-info",
       format: { data: "json" },
       schema: {
@@ -350,8 +381,28 @@ export default config({
         contact: fields.object(
           {
             phone: fields.text({ label: "Phone (display)" }),
-            phoneHref: fields.text({ label: "Phone href (e.g. tel:6125551234)" }),
-            email: fields.text({ label: "Email address" }),
+            phoneHref: fields.text({
+              label: "Phone link (tap-to-call)",
+              description:
+                'What happens when someone taps the phone number on a phone. Type "tel:" then the digits only, no spaces or dots, e.g. tel:6125551234. Update it whenever the phone number changes.',
+              validation: {
+                isRequired: true,
+                pattern: {
+                  regex: /^tel:\+?[0-9]+$/,
+                  message:
+                    'Use "tel:" followed by digits only, e.g. tel:6125551234.',
+                },
+              },
+            }),
+            email: fields.text({
+              label: "Email address",
+              validation: {
+                pattern: {
+                  regex: /^$|^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                  message: "Enter a full email address, e.g. info@example.com.",
+                },
+              },
+            }),
             addressStreet: fields.text({ label: "Street address" }),
             addressCity: fields.text({ label: "City" }),
             addressState: fields.text({ label: "State" }),
@@ -426,13 +477,31 @@ export default config({
           {
             emailFrom: fields.text({
               label: "From address",
-              description: 'The address emails are sent from. Must be verified in Resend. e.g. "quotes@antibroadcasting.com"',
+              description:
+                'The address quote emails are sent from. It must be set up in Resend first, or quotes will not be delivered. Change only if you know it is verified. e.g. "Name <quotes@example.com>"',
               defaultValue: "Quote Request <quotes@antibroadcasting.com>",
+              validation: {
+                pattern: {
+                  regex:
+                    /^([^<>@]+<[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+>|[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+)$/,
+                  message:
+                    'Use an email address, or a name with the address in angle brackets, e.g. Name <quotes@example.com>.',
+                },
+              },
             }),
             emailTo: fields.text({
               label: "To address",
-              description: "Where quote requests are delivered. Separate multiple addresses with commas.",
+              description:
+                "Where quote requests are delivered. A typo here means quotes go missing. Separate multiple addresses with commas.",
               defaultValue: "info@antibroadcasting.com",
+              validation: {
+                pattern: {
+                  regex:
+                    /^[^\s@,]+@[^\s@,]+\.[^\s@,]+(\s*,\s*[^\s@,]+@[^\s@,]+\.[^\s@,]+)*$/,
+                  message:
+                    "Enter one or more full email addresses, separated by commas.",
+                },
+              },
             }),
             garmentOptions: fields.array(
               fields.text({ label: "Option" }),
@@ -449,7 +518,7 @@ export default config({
     }),
 
     alertBanner: singleton({
-      label: "Alert Banner",
+      label: "Top Bar Alert",
       path: "content/alert-banner",
       format: { data: "json" },
       schema: {
@@ -507,7 +576,7 @@ export default config({
     }),
 
     promoBanner: singleton({
-      label: "Promo Banner",
+      label: "Home Page Promos",
       path: "content/promo-banner",
       format: { data: "json" },
       schema: {
