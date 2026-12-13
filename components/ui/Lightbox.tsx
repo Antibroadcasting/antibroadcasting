@@ -9,7 +9,6 @@ import type { GalleryItem } from "./GalleryGrid";
 export function Lightbox({
   item,
   items,
-  categoryLabel = "Category",
   onClose,
   onPrev,
   onNext,
@@ -17,7 +16,6 @@ export function Lightbox({
 }: {
   item: GalleryItem;
   items: GalleryItem[];
-  categoryLabel?: string;
   onClose: () => void;
   onPrev: () => void;
   onNext: () => void;
@@ -200,38 +198,32 @@ export function Lightbox({
             </div>
           )}
 
-          <div className="mt-auto border-t border-paper/10 pt-5 grid grid-cols-2 gap-x-5 gap-y-3.5">
-            {item.year && (
-              <div className="flex flex-col gap-1">
-                <span className="font-mono text-3xs uppercase tracking-mega text-lightbox-text-dim">
-                  Year
-                </span>
-                <span className="font-display font-black uppercase text-[1.375rem] leading-none">
-                  {item.year}
-                </span>
-              </div>
-            )}
-            {item.colors && (
-              <div className="flex flex-col gap-1">
-                <span className="font-mono text-3xs uppercase tracking-mega text-lightbox-text-dim">
-                  Colors
-                </span>
-                <span className="font-display font-black uppercase text-[1.375rem] leading-none text-gold">
-                  {item.colors}
-                </span>
-              </div>
-            )}
-            {item.category && (
-              <div className="flex flex-col gap-1 col-span-2">
-                <span className="font-mono text-3xs uppercase tracking-mega text-lightbox-text-dim">
-                  {categoryLabel}
-                </span>
-                <span className="font-display font-black uppercase text-[1.375rem] leading-none">
-                  {item.category.replace(/-/g, " ")}
-                </span>
-              </div>
-            )}
-          </div>
+          {/* Year/colors strip. Category isn't repeated here: the gold badge
+              at the top of the panel already says it. */}
+          {(item.year || item.colors) && (
+            <div className="mt-auto border-t border-paper/10 pt-5 grid grid-cols-2 gap-x-5 gap-y-3.5">
+              {item.year && (
+                <div className="flex flex-col gap-1">
+                  <span className="font-mono text-3xs uppercase tracking-mega text-lightbox-text-dim">
+                    Year
+                  </span>
+                  <span className="font-display font-black uppercase text-[1.375rem] leading-none">
+                    {item.year}
+                  </span>
+                </div>
+              )}
+              {item.colors && (
+                <div className="flex flex-col gap-1">
+                  <span className="font-mono text-3xs uppercase tracking-mega text-lightbox-text-dim">
+                    Colors
+                  </span>
+                  <span className="font-display font-black uppercase text-[1.375rem] leading-none text-gold">
+                    {item.colors}
+                  </span>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </div>
 

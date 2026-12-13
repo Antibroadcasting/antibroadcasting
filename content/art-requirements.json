@@ -1,0 +1,55 @@
+{
+  "sections": [
+    {
+      "heading": "Inks, Colors & Shirts",
+      "items": [
+        "Provide a color comp/proof in CMYK mode showing final print appearance",
+        "Specify ink and shirt colors clearly",
+        "Use Spot Colors (including White and Black) from our stock inks or the Pantone Coated guide",
+        "Ink colors tend to shift on colored shirts",
+        "Some colors require underlays on dark garments",
+        "Avoid the Multiply blending mode for translucent effects",
+        "Schedule an ink drawdown to proof final color combinations"
+      ]
+    },
+    {
+      "heading": "Illustrator / Vector Artwork",
+      "items": [
+        "Save as .AI or .EPS (CS5 legacy format preferred)",
+        "Use CMYK color mode",
+        "Create Outlines on all fonts",
+        "Convert all strokes to outlines",
+        "Organize each color on separate layers (strongly preferred)",
+        "Include all imported/placed images and graphics",
+        "Avoid clipping masks; use the Pathfinder tool instead"
+      ]
+    },
+    {
+      "heading": "Photoshop / Raster Artwork",
+      "items": [
+        "Save as .PSD or .TIF",
+        "Use CMYK color mode (or Grayscale for 1-color designs)",
+        "Place each color on a separate layer (strongly preferred)",
+        "Minimum resolution: 150 dpi — maximum: 600 dpi"
+      ]
+    },
+    {
+      "heading": "Typography & Line Weight",
+      "items": [
+        "Positive reading type: 8pt minimum (12pt for Metallic ink)",
+        "Knocked-out text: 12pt minimum (16pt for Metallic ink)",
+        "Positive reading lines: 1pt stroke minimum (2pt for Metallic ink)",
+        "Knocked-out lines: 2pt stroke minimum (3pt for Metallic ink)"
+      ]
+    },
+    {
+      "heading": "To Avoid Art Fees",
+      "items": [
+        "Place each color on its own layer",
+        "Convert all strokes to outlines",
+        "Avoid clipping masks; use Pathfinder for simple shapes",
+        "Convert 1-color designs to Grayscale to reduce file size"
+      ]
+    }
+  ]
+}

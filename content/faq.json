@@ -1,0 +1,69 @@
+{
+  "items": [
+    {
+      "question": "Can you create art for my project?",
+      "answer": "Yes — we're an artist-run shop, so if you need art created for your project we can definitely help. If you already have art, please review our Art Requirements page to make sure your files are print-ready.",
+      "category": "art"
+    },
+    {
+      "question": "What is the minimum order quantity?",
+      "answer": "Our minimum order for custom garments is 50 pieces per design. We can facilitate smaller orders but there are restrictions as to how many colors and placements can be used. Contact us to discuss your specific needs.",
+      "category": "ordering"
+    },
+    {
+      "question": "How does the proofing process work?",
+      "answer": "We go the extra mile to make sure we don't start printing until we're all on the same page. Once we receive your art and product description, we create a digital mock-up (proof) of your design. We won't start printing until you've approved it or we've made any requested changes. In some cases we'll print a physical sample for approval before the full run. Pre-photo approval is free of charge; additional requests are $20. Approval photos incur press wait times: Manual $75/hr, Auto $225/hr.",
+      "category": "ordering"
+    },
+    {
+      "question": "How do I reorder a previous job?",
+      "answer": "Easy — just drop us an email and let us know what needs to be reprinted. We'll get back to you on any price changes or additional information that affects your order.",
+      "category": "ordering"
+    },
+    {
+      "question": "How does the quote process work?",
+      "answer": "Our goal is to make ordering as easy as possible. Submit a quote request with as much detail as possible — quantities, number of colors, garment type. We'll review and get back to you within 1–2 business days. After pricing is approved we create your proofs, and once you approve the mock-ups we collect full payment and move your order into the print queue.",
+      "category": "ordering"
+    },
+    {
+      "question": "What payment methods do you accept?",
+      "answer": "We accept checks, cash, and Venmo. Credit cards and PayPal incur a 3.6% convenience fee. We require payment in full when you place your order. NET 30 terms are available when discussed prior to production and require ACH payments to be set up in advance.",
+      "category": "payment"
+    },
+    {
+      "question": "How is pricing determined?",
+      "answer": "Quantity is king. Other factors include garment quality, how many colors you are doing, print size and placement. In most cases we can meet or beat other quotes — if you have a formal quote feel free to send it and we can take a look. Our pricing includes minimal file clean up, after which you will be charged $45/hr for additional work.",
+      "category": "pricing"
+    },
+    {
+      "question": "Do you accept customer-supplied garments?",
+      "answer": "In almost all cases we do not accept customer-supplied garments — we have no control over where they came from or how they were handled prior to printing. If they come from one of our trusted vendors, any issues can usually be resolved quickly. If you supply garments not from our vendor, cost is at your own risk and we are not responsible for final outcomes or replacement. Exception: contract work customers should inquire about special pricing (MOQ is 10k pieces per year).",
+      "category": "products"
+    },
+    {
+      "question": "What ink types do you offer?",
+      "answer": "We recommend plastisols, though we also offer water-based, discharge, and metallic inks for garments. We're happy to custom mix ink colors to your specifications — Pantone matches generally incur a $15 fee per color.",
+      "category": "products"
+    },
+    {
+      "question": "What is the maximum number of colors?",
+      "answer": "For garment printing we can currently print up to 8 colors. We also offer a process-style print where most artwork can be done with 5 screens regardless of how many colors are in the design.",
+      "category": "products"
+    },
+    {
+      "question": "What is the maximum print size?",
+      "answer": "For garment printing we currently offer a maximum image size of 15\" wide by 21\" tall. Larger prints incur extra fees. We are also limited in our ability to print over zippers and seams — contact us for details on specific garment styles.",
+      "category": "products"
+    },
+    {
+      "question": "What happens if a product goes out of stock?",
+      "answer": "Sometimes blank goods and specialty products can go out of stock during the quote process — most likely during peak seasons like Back to School and Music events. We'll make every reasonable attempt to notify you and offer a comparable substitution, though additional charges may apply.",
+      "category": "products"
+    },
+    {
+      "question": "What is your standard turnaround time?",
+      "answer": "Our standard turnaround time is 7–10 working days from when we receive your blanks, so please plan ahead. Rush service is available under certain conditions and at an additional cost — contact us for details.",
+      "category": "turnaround"
+    }
+  ]
+}

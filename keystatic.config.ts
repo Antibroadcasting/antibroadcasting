@@ -95,7 +95,7 @@ export default config({
   ui: {
     brand: { name: "Antibroadcasting" },
     navigation: {
-      Portfolio: ["gallery"],
+      Portfolio: ["gallery", "portfolioOrder"],
       Announcements: ["alertBanner", "promoBanner", "pages"],
       "How It Works page": ["faq", "artRequirements"],
       "About & Contact": ["about", "siteInfo"],
@@ -136,6 +136,19 @@ export default config({
           description:
             'Overrides the default "<Client> screen print" alt text with something more specific, e.g. "Four-color print on navy crewneck, tour dates on back."',
         }),
+        cropFocus: fields.select({
+          label: "Card crop focus",
+          description:
+            "Cards crop the photo to a fixed shape. Pick the part of the photo that must stay in view. The lightbox always shows the whole photo.",
+          options: [
+            { label: "Center", value: "center" },
+            { label: "Top", value: "top" },
+            { label: "Bottom", value: "bottom" },
+            { label: "Left", value: "left" },
+            { label: "Right", value: "right" },
+          ],
+          defaultValue: "center",
+        }),
         images: fields.array(
           fields.image({
             label: "Image",
@@ -162,59 +175,6 @@ export default config({
         }),
         colors: fields.number({ label: "Number of colors" }),
         year: fields.number({ label: "Year" }),
-      },
-    }),
-
-    faq: collection({
-      label: "Questions & Answers",
-      slugField: "question",
-      path: "content/faq/*",
-      columns: ["category", "order"],
-      format: { data: "json" },
-      schema: {
-        question: fields.slug({ name: { label: "Question" }, slug: slugOptions }),
-        answer: fields.text({ label: "Answer", multiline: true }),
-        category: fields.select({
-          label: "Category",
-          options: [
-            { label: "Pricing", value: "pricing" },
-            { label: "Ordering", value: "ordering" },
-            { label: "Art & Files", value: "art" },
-            { label: "Turnaround", value: "turnaround" },
-            { label: "Products & Inks", value: "products" },
-            { label: "Payment", value: "payment" },
-          ],
-          defaultValue: "ordering",
-        }),
-        order: fields.number({
-          label: "Position",
-          description:
-            "1 = first. Lower numbers appear first on the How It Works page.",
-        }),
-      },
-    }),
-
-    artRequirements: collection({
-      label: "Art File Requirements",
-      slugField: "heading",
-      path: "content/art-requirements/*",
-      columns: ["order"],
-      format: { data: "json" },
-      schema: {
-        heading: fields.slug({ name: { label: "Section heading" }, slug: slugOptions }),
-        items: fields.array(
-          fields.text({ label: "Item" }),
-          {
-            label: "Items",
-            description: "Each item becomes a bullet point.",
-            itemLabel: (props) => props.value || "Item",
-          },
-        ),
-        order: fields.number({
-          label: "Position",
-          description:
-            "1 = first. Lower numbers appear first on the How It Works page.",
-        }),
       },
     }),
 
@@ -272,6 +232,98 @@ export default config({
   },
 
   singletons: {
+    // Drag-to-reorder lists. Keystatic can't drag whole collection entries,
+    // only items inside one entry, so order lives in an array here rather
+    // than in a per-entry "position" number.
+    portfolioOrder: singleton({
+      label: "Portfolio Order",
+      path: "content/portfolio-order",
+      format: { data: "json" },
+      schema: {
+        pieces: fields.array(
+          fields.relationship({
+            label: "Piece",
+            collection: "gallery",
+            validation: { isRequired: true },
+          }),
+          {
+            label: "Order",
+            description:
+              "Drag to reorder. The portfolio page shows pieces in this order, and the homepage shows the first 3 that are marked featured. A piece missing from this list appears at the end.",
+            itemLabel: (props) => props.value ?? "Choose a piece",
+          },
+        ),
+      },
+    }),
+
+    faq: singleton({
+      label: "Questions & Answers",
+      path: "content/faq",
+      format: { data: "json" },
+      schema: {
+        items: fields.array(
+          fields.object({
+            question: fields.text({
+              label: "Question",
+              validation: { isRequired: true },
+            }),
+            answer: fields.text({
+              label: "Answer",
+              multiline: true,
+              validation: { isRequired: true },
+            }),
+            category: fields.select({
+              label: "Category",
+              options: [
+                { label: "Pricing", value: "pricing" },
+                { label: "Ordering", value: "ordering" },
+                { label: "Art & Files", value: "art" },
+                { label: "Turnaround", value: "turnaround" },
+                { label: "Products & Inks", value: "products" },
+                { label: "Payment", value: "payment" },
+              ],
+              defaultValue: "ordering",
+            }),
+          }),
+          {
+            label: "Questions",
+            description:
+              "Drag to reorder. The page shows questions in this order, and the filter buttons follow the order each category first appears.",
+            itemLabel: (props) =>
+              props.fields.question.value || "New question",
+          },
+        ),
+      },
+    }),
+
+    artRequirements: singleton({
+      label: "Art File Requirements",
+      path: "content/art-requirements",
+      format: { data: "json" },
+      schema: {
+        sections: fields.array(
+          fields.object({
+            heading: fields.text({
+              label: "Section heading",
+              validation: { isRequired: true },
+            }),
+            items: fields.array(fields.text({ label: "Item" }), {
+              label: "Items",
+              description: "Each item becomes a bullet point. Drag to reorder.",
+              itemLabel: (props) => props.value || "Item",
+            }),
+          }),
+          {
+            label: "Sections",
+            description:
+              "Drag to reorder. Sections appear on the How It Works page in this order.",
+            itemLabel: (props) =>
+              props.fields.heading.value || "New section",
+          },
+        ),
+      },
+    }),
+
     about: singleton({
       label: "About Us page",
       path: "content/about",

@@ -3,7 +3,7 @@
 import { createPortal } from "react-dom";
 import Image from "next/image";
 import { RegistrationMark } from "./RegistrationMark";
-import type { GalleryItem } from "./GalleryGrid";
+import { cropFocusClass, type GalleryItem } from "./GalleryGrid";
 import { Lightbox } from "./Lightbox";
 import { StripeOverlay } from "./StripeOverlay";
 import { useLightboxGallery } from "@/lib/hooks/useLightboxGallery";
@@ -38,7 +38,7 @@ export function FeaturedWorkGrid({ items }: { items: GalleryItem[] }) {
                     alt=""
                     fill
                     sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
-                    className="object-cover z-0 transition-transform duration-500 group-hover:scale-105 motion-reduce:group-hover:scale-100"
+                    className={`object-cover ${cropFocusClass[item.cropFocus]} z-0 transition-transform duration-500 group-hover:scale-105 motion-reduce:group-hover:scale-100`}
                   />
                 )}
 

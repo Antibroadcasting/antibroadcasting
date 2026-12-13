@@ -9,6 +9,8 @@ import { useLightboxGallery } from "@/lib/hooks/useLightboxGallery";
 
 export type GalleryItem = {
   slug: string;
+  /** Which part of the photo stays in view when a card crops it. */
+  cropFocus: "center" | "top" | "bottom" | "left" | "right";
   title: string;
   client: string | null;
   category: string;
@@ -19,6 +21,15 @@ export type GalleryItem = {
   featured: boolean | null;
   colors: number | null;
   year: number | null;
+};
+
+// Full class names (not built from the value) so Tailwind can see them.
+export const cropFocusClass: Record<GalleryItem["cropFocus"], string> = {
+  center: "object-center",
+  top: "object-top",
+  bottom: "object-bottom",
+  left: "object-left",
+  right: "object-right",
 };
 
 function formatColors(n: number): string {
@@ -108,7 +119,7 @@ function GalleryCard({
               alt=""
               fill
               sizes={imageSizes[size]}
-              className="object-cover transition-transform duration-slow group-hover:scale-105 motion-reduce:group-hover:scale-100"
+              className={`object-cover ${cropFocusClass[item.cropFocus]} transition-transform duration-slow group-hover:scale-105 motion-reduce:group-hover:scale-100`}
             />
           )}
 

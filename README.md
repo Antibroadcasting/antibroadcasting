@@ -67,8 +67,9 @@ and fill in your keys:
 All content lives in `/content` and is managed via Keystatic:
 
 - `/content/gallery` — portfolio pieces
-- `/content/faq` — FAQ items by category
-- `/content/art-requirements` — art requirement guidance blocks
+- `/content/portfolio-order.json` — drag-to-reorder list that sets the portfolio and homepage order
+- `/content/faq.json` — FAQ items in display order (one drag-to-reorder list, each with a category)
+- `/content/art-requirements.json` — art requirement sections in display order
 - `/content/pages` — freeform update/announcement pages
 - `/content/promo-banner` — active promo banner + queued upcoming promos
 - `/content/alert-banner.json` — sitewide alert banner singleton

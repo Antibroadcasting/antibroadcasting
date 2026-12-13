@@ -6,14 +6,13 @@ export interface ArtRequirementSection {
   items: string[];
 }
 
-export const getArtRequirements = cache(async (): Promise<ArtRequirementSection[]> => {
-  const entries = await reader.collections.artRequirements.all();
-  return entries
-    .map((entry) => ({
-      heading: entry.entry.heading,
-      items: [...(entry.entry.items ?? [])],
-      order: entry.entry.order ?? 99,
-    }))
-    .sort((a, b) => a.order - b.order)
-    .map(({ heading, items }) => ({ heading, items }));
-});
+/** Sections in the order the editor dragged them into. */
+export const getArtRequirements = cache(
+  async (): Promise<ArtRequirementSection[]> => {
+    const data = await reader.singletons.artRequirements.read();
+    return (data?.sections ?? []).map((section) => ({
+      heading: section.heading,
+      items: [...(section.items ?? [])],
+    }));
+  },
+);
