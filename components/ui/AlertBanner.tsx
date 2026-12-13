@@ -35,6 +35,7 @@ export function AlertBanner({ alert }: { alert: ActiveAlert }) {
     return (
       <div
         role="status"
+        data-alert-banner
         className="h-11 flex items-center bg-bg-warning border-b border-border-warning overflow-hidden relative z-5000"
       >
         <div
@@ -71,6 +72,7 @@ export function AlertBanner({ alert }: { alert: ActiveAlert }) {
   return (
     <div
       role="status"
+      data-alert-banner
       className="h-11 flex items-center gap-3 bg-bg-warning border-b border-border-warning px-4 md:px-6 lg:px-8 xl:px-12 relative z-5000"
     >
       <PulseDot color="bg-text-warning" />

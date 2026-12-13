@@ -2,18 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import type { ActiveAlert } from "@/lib/get-active-alert";
-
-const STORAGE_KEY = "ab-alert-dismissed";
-
-/** Cheap non-cryptographic hash so editing the message resurfaces it for visitors who dismissed the old one. */
-function hashContent(alert: ActiveAlert): string {
-  const raw = `${alert.title ?? ""}|${alert.message}`;
-  let hash = 0;
-  for (let i = 0; i < raw.length; i++) {
-    hash = (hash * 31 + raw.charCodeAt(i)) | 0;
-  }
-  return hash.toString(36);
-}
+import { ALERT_STORAGE_KEY, hashAlertContent } from "@/lib/alert-dismissal";
 
 // Dismissing needs to collapse the header's offset and the page's top margin
 // in the same tick as the alert itself, so all three read from one shared
@@ -28,7 +17,7 @@ const subscribe = (cb: () => void) => {
 
 function isStoredAsDismissed(alert: ActiveAlert): boolean {
   if (!alert.dismissible) return false;
-  return window.localStorage.getItem(STORAGE_KEY) === hashContent(alert);
+  return window.localStorage.getItem(ALERT_STORAGE_KEY) === hashAlertContent(alert);
 }
 
 /** True while `alert` should be shown (and layout should reserve space for it). */
@@ -43,7 +32,7 @@ export function useAlertVisible(alert: ActiveAlert | null): boolean {
 
 export function dismissAlert(alert: ActiveAlert) {
   if (alert.dismissible) {
-    window.localStorage.setItem(STORAGE_KEY, hashContent(alert));
+    window.localStorage.setItem(ALERT_STORAGE_KEY, hashAlertContent(alert));
   }
   dismissedThisLoad = true;
   notify();

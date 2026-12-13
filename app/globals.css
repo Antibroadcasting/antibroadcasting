@@ -543,6 +543,14 @@ body {
   }
 }
 
+/* A dismissed alert banner is hidden from the very first paint. The boot
+   script in app/(site)/layout.tsx sets this attribute before the banner is
+   parsed; without it the prerendered banner shows until hydration removes it.
+   Unlayered on purpose so it beats the banner's own flex utility. */
+html[data-alert-dismissed] [data-alert-banner] {
+  display: none;
+}
+
 /* ─── Lightbox + policies <dialog> ───────────────────────────────────────── */
 /* Both are full-viewport flex shells over a dark blurred backdrop; the visible
    panel is a child, so clicks on the dialog itself are backdrop clicks. */

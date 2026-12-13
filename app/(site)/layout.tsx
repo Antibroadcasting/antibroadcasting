@@ -6,6 +6,7 @@ import { AlertBanner } from "@/components/ui/AlertBanner";
 import { PoliciesModal } from "@/components/policies/PoliciesModal";
 import { getSiteInfo } from "@/lib/get-site-info";
 import { getActiveAlert } from "@/lib/get-active-alert";
+import { alertDismissedBootScript } from "@/lib/alert-dismissal";
 
 // These pages are prerendered, so the alert and promo "expiresAt" dates are
 // only compared against the clock when a page is built. Re-render hourly so
@@ -22,6 +23,7 @@ export default async function SiteLayout({
     getSiteInfo(),
     getActiveAlert(),
   ]);
+  const bootScript = activeAlert ? alertDismissedBootScript(activeAlert) : null;
 
   return (
     <PageTransitionProvider>
@@ -33,6 +35,9 @@ export default async function SiteLayout({
           backgroundImage: `url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")`,
         }}
       />
+      {bootScript && (
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+      )}
       {activeAlert && <AlertBanner alert={activeAlert} />}
       <Header siteInfo={siteInfo} />
       <div className="flex flex-col min-h-screen">
