@@ -88,7 +88,7 @@ export function Lightbox({
     <dialog
       ref={dialogRef}
       onClick={handleDialogClick}
-      aria-label={`${item.client ?? item.title} — lightbox`}
+      aria-label={`${item.title} — lightbox`}
       className={`lightbox z-200 transition-opacity duration-200 ease-out motion-reduce:transition-none ${
         isVisible ? "opacity-100" : "opacity-0"
       }`}
@@ -129,19 +129,22 @@ export function Lightbox({
         }`}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Image */}
-        <div className="relative aspect-square bg-ink-2 border border-paper/10 overflow-hidden">
+        {/* Image — the frame hugs the photo's own shape instead of forcing it
+            into a square, so there are no empty bands above and below. Very
+            tall photos are capped to the viewport and letterbox sideways. */}
+        <div className="relative self-start bg-ink-2 border border-paper/10 overflow-hidden">
           {activeImage ? (
             <Image
               src={activeImage}
-              alt={item.imageAlt || `${item.client ?? item.title} screen print`}
-              fill
-              sizes="(min-width: 768px) 60vw, 90vw"
-              className="object-contain"
+              alt={item.imageAlt || `${item.title} screen print`}
+              width={0}
+              height={0}
+              sizes="(min-width: 768px) 50vw, 90vw"
+              className="block w-full h-auto max-h-[calc(100vh-120px)] object-contain"
               priority
             />
           ) : (
-            <div className="absolute inset-0 flex items-center justify-center text-lightbox-text-dim text-sm">
+            <div className="aspect-3/2 flex items-center justify-center text-lightbox-text-dim text-sm">
               No image
             </div>
           )}
@@ -156,12 +159,12 @@ export function Lightbox({
           )}
 
           <h2 className="font-display font-black uppercase text-[44px] leading-[0.95] tracking-[-0.01em] m-0 mb-3">
-            {item.client ?? item.title}
+            {item.title}
           </h2>
 
-          {item.client && (
+          {item.client && item.client !== item.title && (
             <p className="font-mono text-2xs uppercase tracking-mega text-lightbox-text-dim mb-6">
-              {item.title}
+              {item.client}
             </p>
           )}
 

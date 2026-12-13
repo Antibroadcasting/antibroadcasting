@@ -95,7 +95,7 @@ function GalleryCard({
       <button
         ref={triggerRef}
         onClick={() => onOpen(index)}
-        aria-label={`No. ${String(index + 1).padStart(2, "0")}, view ${item.client ?? item.title}`}
+        aria-label={`No. ${String(index + 1).padStart(2, "0")}, view ${item.title}`}
         className="relative w-full focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
         <div
@@ -140,7 +140,7 @@ function GalleryCard({
       {/* ── Metadata below card ──────────────────────────────────── */}
       <div className="mt-3 pt-3 border-t border-foreground/10 flex flex-col lg:flex-row justify-between lg:items-start lg:gap-3 w-full">
         <p className="font-display uppercase font-black text-text-primary text-lg leading-none group-hover:text-text-accent transition-colors duration-base">
-          {item.client ?? item.title}
+          {item.title}
         </p>
         <div className="text-right shrink-0">
           {item.year && (

@@ -25,7 +25,7 @@ export function FeaturedWorkGrid({ items }: { items: GalleryItem[] }) {
             <button
               ref={setTriggerRef(i)}
               onClick={() => open(i)}
-              aria-label={`No. ${String(i + 1).padStart(2, "0")}, view ${item.client ?? item.title}`}
+              aria-label={`No. ${String(i + 1).padStart(2, "0")}, view ${item.title}`}
               className="group relative w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-focus-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               <div
@@ -69,7 +69,7 @@ export function FeaturedWorkGrid({ items }: { items: GalleryItem[] }) {
             {/* Metadata */}
             <div className="mt-4 flex justify-between items-start gap-4">
               <p className="font-display uppercase font-black text-text-primary text-[clamp(1.5rem,2vw,2.5rem)] leading-none">
-                {item.client ?? item.title}
+                {item.title}
               </p>
               <div className="text-right shrink-0">
                 {item.year && (
@@ -98,7 +98,6 @@ export function FeaturedWorkGrid({ items }: { items: GalleryItem[] }) {
           <Lightbox
             item={activeItem}
             items={items}
-            categoryLabel="Garment"
             onClose={close}
             onPrev={prev}
             onNext={next}
