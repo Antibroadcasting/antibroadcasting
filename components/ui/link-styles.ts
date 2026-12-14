@@ -38,7 +38,7 @@ export const linkVariants = cva(`transition-colors ${FOCUS_RING}`, {
   variants: {
     variant: {
       inline:
-        "text-text-accent underline decoration-1 underline-offset-[0.2em] hover:text-text-primary hover:decoration-2",
+        "text-text-accent font-semibold underline decoration-1 underline-offset-[0.2em] hover:text-text-primary hover:decoration-2",
       current:
         "underline decoration-1 underline-offset-[0.2em] hover:decoration-2",
       quiet: "text-sm text-text-secondary hover:text-text-accent",
@@ -53,4 +53,6 @@ export const linkVariants = cva(`transition-colors ${FOCUS_RING}`, {
   },
 });
 
-export type LinkVariant = NonNullable<VariantProps<typeof linkVariants>["variant"]>;
+export type LinkVariant = NonNullable<
+  VariantProps<typeof linkVariants>["variant"]
+>;

@@ -89,33 +89,6 @@ export default async function HowItWorksPage() {
             Our Process<span className="text-gold">.</span>
           </h1>
 
-          {/* Anchor nav */}
-          {/* <div className="mt-10 pt-8 border-t border-foreground/10 flex flex-wrap items-center gap-3">
-            <span className="font-mono text-xs uppercase tracking-widest text-text-tertiary shrink-0 mr-2">
-              On This Page
-            </span>
-            {[
-              { label: "The Steps", href: "#steps" },
-              { label: "Art Requirements", href: "#art-requirements" },
-              { label: "FAQs", href: "#faq" },
-            ].map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className="inline-flex items-center gap-2 px-4 py-1.5 font-mono text-xs uppercase tracking-widest border border-foreground/20 text-text-secondary hover:border-gold hover:text-text-accent transition-colors"
-              >
-                {link.label}
-              </a>
-            ))}
-            <span className="ml-auto hidden lg:block">
-              <RegistrationMark className="w-5 h-5 text-foreground/20" />
-            </span>
-          </div> */}
-          {/* <p className="mt-10 text-text-secondary leading-relaxed max-w-[60ch]">
-            Everything you need to know before placing an order — from{" "}
-            <a href="#art-requirements">Art Requirements</a> to{" "}
-            <a href="#faq">FAQs</a>. Still have questions? Just ask.
-          </p> */}
           <div className="mt-10 flex flex-wrap items-center gap-6">
             <div className="flex items-start gap-3">
               <span className="mt-2.5 flex">
@@ -151,7 +124,7 @@ export default async function HowItWorksPage() {
         <section
           id="steps"
           aria-labelledby="steps-heading"
-          className="py-20 lg:py-28 border-b border-foreground/10"
+          className="py-20 border-b border-foreground/10"
         >
           <IndexLabel as="p" id="steps-heading" className="mb-16">
             01 / The Steps
@@ -197,7 +170,7 @@ export default async function HowItWorksPage() {
         </section>
 
         {/* ── Art Requirements + FAQ ───────────────────────────────────── */}
-        <div className="flex flex-col xl:flex-row gap-16 xl:gap-24 py-20 lg:py-28">
+        <div className="flex flex-col xl:flex-row gap-16 xl:gap-24 py-20">
           {/* Art Requirements */}
           <div className="flex-1" id="art-requirements">
             <IndexLabel className="mb-12">02 / Art Requirements</IndexLabel>

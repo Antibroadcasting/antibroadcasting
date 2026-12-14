@@ -73,7 +73,7 @@ function Paragraphs({ items }: { items: string[] }) {
 }
 
 const TILE =
-  "flex flex-col justify-end gap-5 border border-foreground/10 p-6 md:p-8";
+  "flex flex-col justify-center gap-5 border border-foreground/10 p-6 md:p-8";
 const H2 =
   "font-display font-black uppercase text-balance text-[clamp(2.25rem,4.5vw,3.5rem)] leading-[0.92] text-text-primary";
 const BODY = "text-base leading-relaxed text-text-secondary max-w-[60ch]";
@@ -221,7 +221,7 @@ export default async function AboutPage() {
         </div>
 
         {/* ── 05 Who we work with ───────────────────────────────────────── */}
-        <section className="py-20 lg:py-28 border-t border-foreground/10">
+        <section className="py-20 border-t border-foreground/10">
           <IndexLabel className="mb-12">05 / {workWith.eyebrow}</IndexLabel>
 
           <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-10 lg:gap-20 items-start">

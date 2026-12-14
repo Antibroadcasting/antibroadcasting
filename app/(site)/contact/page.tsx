@@ -52,7 +52,7 @@ export default async function ContactPage() {
       </section>
 
       {/* ── Main layout ───────────────────────────────────────────────── */}
-      <div className="py-20 lg:py-28 flex flex-col lg:flex-row gap-16 xl:gap-24 items-start">
+      <div className="py-20 flex flex-col lg:flex-row gap-16 xl:gap-24 items-start">
         {/* ── Form — left, dominant ──────────────────────────────────── */}
         <div className="flex-2 min-w-0">
           <IndexLabel className="mb-10">01 / Quote Request</IndexLabel>
